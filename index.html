@@ -32,6 +32,25 @@ footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--m
 .erd-fallback{position:absolute;right:18px;top:68px;z-index:2;background:#111;border:1px solid #444;padding:9px 12px;font-size:11px;color:#ddd}
 .erd-fallback a{text-decoration:underline}
 @media(max-width:600px){.erd-toolbar{padding:0 12px}.erd-label{font-size:9px}.erd-frame{height:calc(100% - 58px)}}
+
+.fashion-editorial{padding:42px 8vw 78px;border-bottom:1px solid var(--line);background:#000}
+.editorial-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 18px;gap:20px}
+.editorial-head .eyebrow{margin:0}
+.editorial-counter{font-size:11px;letter-spacing:.16em;color:var(--muted);white-space:nowrap}
+.editorial-slider{position:relative;width:100%;height:min(72vw,680px);min-height:360px;background:#000;overflow:hidden}
+.editorial-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease}
+.editorial-slide.active{opacity:1;visibility:visible}
+.editorial-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.editorial-caption{position:absolute;z-index:1;left:28px;bottom:25px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#eee}
+.editorial-caption small{display:block;color:#bbb;margin-top:8px;font-size:10px;letter-spacing:.13em}
+.editorial-controls{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.editorial-arrows{display:flex;gap:8px}
+.editorial-arrow{width:48px;height:42px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:22px;cursor:pointer}
+.editorial-dots{display:flex;gap:8px;align-items:center}
+.editorial-dot{width:6px;height:6px;border:0;border-radius:50%;background:#625f59;padding:0;cursor:pointer}
+.editorial-dot.active{background:#eee;transform:scale(1.35)}
+@media(max-width:650px){.fashion-editorial{padding:30px 6vw 55px}.editorial-slider{height:125vw;min-height:420px;max-height:620px}.editorial-caption{left:16px;bottom:18px;font-size:10px}.editorial-controls{margin-top:12px}.editorial-arrow{width:44px;height:40px}}
+
 </style>
 </head>
 <body>
@@ -64,7 +83,26 @@ footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--m
 <div class="contact"><span>TikTok</span><strong><a href="https://www.tiktok.com/@yatex_121?_r=1&_t=ZS-9BrZc8qINGQ" target="_blank" rel="noopener">@yatex_121 ↗</a></strong></div>
 <div class="contact"><span>Телефон</span><strong><a href="tel:+99365665796">+993 65 665 796 ↗</a></strong></div>
 </div></section>
-</main><div class="erd-view" id="erdView" aria-hidden="true"><div class="erd-toolbar"><button class="erd-home" id="erdHome" aria-label="Вернуться на главную">⌂ <span>ДОМОЙ</span></button><span class="erd-label" id="embedLabel">BRAND / OFFICIAL SITE</span></div><div class="erd-fallback">Если сайт запрещает открытие внутри окна, <a id="embedFallback" href="https://www.enfantsrichesdeprimes.com/" target="_blank" rel="noopener">открой отдельно ↗</a></div><iframe class="erd-frame" id="erdFrame" title="Официальный сайт бренда" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><footer><span>ARC STORE © 2026</span><span class="opening-date">OPENED · AUGUST 28, 2026</span><span>ARCHIVE / UNDERGROUND</span></footer>
+</main>
+<section class="fashion-editorial" aria-label="Fashion editorial">
+<div class="editorial-head"><div class="eyebrow">VISUAL ARCHIVE / SELECTED FRAMES</div><div class="editorial-counter" id="editorialCounter">01 / 11</div></div>
+<div class="editorial-slider" id="editorialSlider">
+<a class="editorial-slide active" href="https://www.pexels.com/photo/edgy-fashion-model-in-urban-industrial-setting-29627656/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/29627656/pexels-photo-29627656.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Fashion editorial in an industrial setting" loading="lazy"><span class="editorial-caption">01 / INDUSTRIAL FORM<small>ALTERNATIVE FASHION</small></span></a>
+<a class="editorial-slide" href="https://www.pexels.com/photo/model-wearing-alternative-fashion-standing-on-black-background-14015387/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/14015387/pexels-photo-14015387.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Alternative fashion against a black background" loading="lazy"><span class="editorial-caption">02 / DARK MATTER<small>BLACK ON BLACK</small></span></a>
+<a class="editorial-slide" href="https://www.pexels.com/photo/a-model-in-a-black-outfit-on-a-runway-12515243/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/12515243/pexels-photo-12515243.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Black runway look" loading="lazy"><span class="editorial-caption">03 / RUNWAY STUDY<small>MONOCHROME</small></span></a>
+<a class="editorial-slide" href="https://www.pexels.com/photo/fashion-model-in-stylish-black-outfit-29669207/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/29669207/pexels-photo-29669207.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Fashion portrait in black styling" loading="lazy"><span class="editorial-caption">04 / SILHOUETTE<small>ARCHIVE MOOD</small></span></a>
+<a class="editorial-slide" href="https://www.pexels.com/photo/portrait-of-beautiful-fashion-model-on-black-background-7183641/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/7183641/pexels-photo-7183641.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Fashion portrait on a dark background" loading="lazy"><span class="editorial-caption">05 / AFTER HOURS<small>EDITORIAL FRAME</small></span></a>
+<a class="editorial-slide" href="https://www.pexels.com/photo/fashion-model-during-a-photo-shoot-in-a-dark-studio-13808617/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/13808617/pexels-photo-13808617.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Fashion model in a dark studio" loading="lazy"><span class="editorial-caption">06 / DARK STUDIO<small>SHADOW STUDY</small></span></a>
+<a class="editorial-slide" href="https://www.pexels.com/photo/photo-of-a-young-woman-in-a-black-dress-on-the-catwalk-14995944/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/14995944/pexels-photo-14995944.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Black runway look" loading="lazy"><span class="editorial-caption">07 / CATWALK<small>RUNWAY FRAME</small></span></a>
+<a class="editorial-slide" href="https://www.pexels.com/photo/woman-wearing-her-black-gown-during-the-fashion-show-9509648/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/9509648/pexels-photo-9509648.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Black gown at a fashion show" loading="lazy"><span class="editorial-caption">08 / BLACK FORM<small>SHOW ARCHIVE</small></span></a>
+<a class="editorial-slide" href="https://www.pexels.com/photo/artistic-black-and-white-fashion-photography-33288595/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/33288595/pexels-photo-33288595.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Black and white avant-garde fashion" loading="lazy"><span class="editorial-caption">09 / MONOCHROME<small>FORM & MOVEMENT</small></span></a>
+<a class="editorial-slide" href="https://www.pexels.com/photo/striking-black-and-white-fashion-portrait-32153982/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/32153982/pexels-photo-32153982.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Black and white fashion portrait" loading="lazy"><span class="editorial-caption">10 / PORTRAIT<small>NOCTURNE</small></span></a>
+<a class="editorial-slide" href="https://www.pexels.com/photo/high-fashion-editorial-with-avant-garde-design-33798228/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/33798228/pexels-photo-33798228.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Avant-garde black and white fashion editorial" loading="lazy"><span class="editorial-caption">11 / AVANT GARDE<small>EDITORIAL STUDY</small></span></a>
+</div>
+<div class="editorial-controls"><div class="editorial-arrows"><button class="editorial-arrow" id="editorialPrev" aria-label="Предыдущее фото">←</button><button class="editorial-arrow" id="editorialNext" aria-label="Следующее фото">→</button></div><div class="editorial-dots" id="editorialDots" aria-label="Выбрать фото"></div></div>
+</section>
+
+<div class="erd-view" id="erdView" aria-hidden="true"><div class="erd-toolbar"><button class="erd-home" id="erdHome" aria-label="Вернуться на главную">⌂ <span>ДОМОЙ</span></button><span class="erd-label" id="embedLabel">BRAND / OFFICIAL SITE</span></div><div class="erd-fallback">Если сайт запрещает открытие внутри окна, <a id="embedFallback" href="https://www.enfantsrichesdeprimes.com/" target="_blank" rel="noopener">открой отдельно ↗</a></div><iframe class="erd-frame" id="erdFrame" title="Официальный сайт бренда" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><footer><span>ARC STORE © 2026</span><span class="opening-date">OPENED · AUGUST 28, 2026</span><span>ARCHIVE / UNDERGROUND</span></footer>
 <script>
 
 
@@ -83,6 +121,12 @@ function closeErd(){erdView.classList.remove('open');erdView.setAttribute('aria-
 document.querySelectorAll('.embed-brand').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();openBrandSite(link.href,link.dataset.title)}));
 document.getElementById('erdHome').addEventListener('click',closeErd);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+
+const editorialSlides=[...document.querySelectorAll('.editorial-slide')],editorialDots=document.getElementById('editorialDots'),editorialCounter=document.getElementById('editorialCounter');let editorialIndex=0;
+editorialSlides.forEach((slide,i)=>{const dot=document.createElement('button');dot.className='editorial-dot'+(i===0?' active':'');dot.setAttribute('aria-label','Фото '+(i+1));dot.addEventListener('click',()=>showEditorial(i));editorialDots.appendChild(dot)});
+function showEditorial(i){editorialIndex=(i+editorialSlides.length)%editorialSlides.length;editorialSlides.forEach((slide,n)=>slide.classList.toggle('active',n===editorialIndex));[...editorialDots.children].forEach((dot,n)=>dot.classList.toggle('active',n===editorialIndex));editorialCounter.textContent=String(editorialIndex+1).padStart(2,'0')+' / '+String(editorialSlides.length).padStart(2,'0')}
+document.getElementById('editorialPrev').addEventListener('click',()=>showEditorial(editorialIndex-1));document.getElementById('editorialNext').addEventListener('click',()=>showEditorial(editorialIndex+1));
+
 
 
 </script></body></html>
