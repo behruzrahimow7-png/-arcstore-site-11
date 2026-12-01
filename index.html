@@ -10,7 +10,7 @@
 :root{color-scheme:dark;--bg:#090909;--fg:#e9e7e2;--muted:#a09c94;--line:#34312d}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}
 .noise{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
-header{height:78px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.14em;text-transform:uppercase}.brand{font-weight:800;letter-spacing:.24em}.nav{display:flex;gap:30px;color:#c4c0b8}.eyebrow,.small{font-size:12px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}
+header{height:78px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.14em;text-transform:uppercase}.menu-toggle{width:42px;height:42px;border:0;background:none;color:var(--fg);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px;cursor:pointer}.menu-toggle i{display:block;width:24px;height:1px;background:var(--fg)}.header-left{display:flex;align-items:center;gap:22px}.drawer-shade{position:fixed;inset:0;background:#000b;z-index:19;opacity:0;visibility:hidden;transition:.25s}.drawer{position:fixed;z-index:20;inset:0 auto 0 0;width:min(390px,88vw);background:#0d0d0c;border-right:1px solid var(--line);padding:28px 30px;transform:translateX(-102%);transition:transform .3s ease;overflow-y:auto}.drawer.open{transform:translateX(0)}.drawer-shade.open{opacity:1;visibility:visible}.drawer-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:28px}.drawer-title{font-size:12px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}.drawer-close{background:none;border:0;color:var(--fg);font-size:28px;cursor:pointer}.drawer-panel h3{font-size:27px;letter-spacing:-.04em;margin:0 0 24px}.drawer-links{display:flex;flex-direction:column;gap:0}.drawer-links a{padding:17px 0;border-bottom:1px solid var(--line);font-size:17px}.drawer-links a span{display:block;color:var(--muted);font-size:11px;letter-spacing:.13em;margin-top:7px}.drawer-action{margin-top:30px;width:100%;padding:17px 18px;text-align:left;background:#e9e7e2;color:#111;border:0;font-size:12px;letter-spacing:.12em;text-transform:lowercase;font-weight:700;cursor:pointer}.drawer-back{margin:0 0 24px;background:none;border:0;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:lowercase;cursor:pointer}.brand{font-weight:800;letter-spacing:.24em}.nav{display:flex;gap:30px;color:#c4c0b8}.eyebrow,.small{font-size:12px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}
 .hero{min-height:650px;padding:9vh 8vw 7vh;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 72% 44%,#3b3832 0,#191816 28%,#090909 68%)}
 .hero:after{content:"";position:absolute;width:43vw;height:76%;right:11%;top:10%;border:1px solid #858075;transform:rotate(-13deg);opacity:.2;box-shadow:0 0 0 25px #ffffff05,0 0 0 72px #ffffff03}
 h1{font-size:clamp(58px,11vw,154px);line-height:.82;letter-spacing:-.09em;margin:0;max-width:1000px;font-weight:800;position:relative;z-index:1}h1 span{display:block;color:#77736b}
@@ -24,16 +24,24 @@ footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--m
 </head>
 <body>
 <div class="noise"></div>
-<header><a class="brand" href="#">ARC STORE</a><nav class="nav"><a href="#catalogue">Каталог</a><a href="#brands">Бренды</a><a href="#contacts">Контакты</a></nav><span class="small">Туркменистан</span></header>
+<header><div class="header-left"><button class="menu-toggle" id="menuOpen" aria-label="Открыть меню"><i></i><i></i><i></i></button><a class="brand" href="#">ARC STORE</a></div><span class="small">Туркменистан</span></header>
+<div class="drawer-shade" id="drawerShade"></div><aside class="drawer" id="drawer" aria-hidden="true"><div class="drawer-top"><span class="drawer-title">ARC STORE / MENU</span><button class="drawer-close" id="menuClose" aria-label="Закрыть меню">×</button></div><div class="drawer-panel" id="drawerContacts"><h3>Контакты</h3><div class="drawer-links">
+<a href="https://t.me/ya1ex1" target="_blank" rel="noopener">Telegram продавца<span>@ya1ex1</span></a>
+<a href="https://t.me/arcstoretm" target="_blank" rel="noopener">Telegram-канал<span>@arcstoretm</span></a>
+<a href="https://www.tiktok.com/@archive_shoptm?_r=1&_t=ZN-9BrZfOCzhmo" target="_blank" rel="noopener">TikTok<span>@archive_shoptm</span></a>
+<a href="https://www.tiktok.com/@yatex_121?_r=1&_t=ZS-9BrZc8qINGQ" target="_blank" rel="noopener">TikTok<span>@yatex_121</span></a>
+<a href="tel:+99365665796">Телефон<span>+993 65 665 796</span></a>
+</div><button class="drawer-action" id="showBrands">популярные бренды →</button></div>
+<div class="drawer-panel" id="drawerBrands" hidden><button class="drawer-back" id="backContacts">← контакты</button><h3>Популярные бренды</h3><div class="drawer-links">
+<a href="https://www.enfantsrichesdeprimes.com/" target="_blank" rel="noopener">ENFANTS RICHES DÉPRIMÉS<span>Официальный сайт ↗</span></a>
+<a href="https://www.vetements.com/" target="_blank" rel="noopener">VETEMENTS<span>Официальный сайт ↗</span></a>
+<a href="https://www.rickowens.eu/" target="_blank" rel="noopener">RICK OWENS<span>Официальный сайт ↗</span></a>
+<a href="https://www.chromehearts.com/" target="_blank" rel="noopener">CHROME HEARTS<span>Официальный сайт ↗</span></a>
+</div></div></aside>
 <main>
 <section class="hero"><div class="eyebrow">ARCHIVE / VINTAGE / UNDERGROUND</div><h1>NOT FOR<br><span>EVERYONE.</span></h1><div class="hero-bottom"><p>Одежда, аксессуары и предметы с характером. Архивная и альтернативная эстетика.</p><div class="small">ASHGABAT · TURKMENISTAN<br>EST. ARC STORE</div></div></section>
 <section class="section" id="catalogue"><div class="section-head"><div><div class="eyebrow">01 / ассортимент</div><h2>Каталог</h2></div><div class="small">Одежда · Аксессуары · Парфюм</div></div><div class="catalogue"><div><div class="eyebrow">СКОРО</div><p>Каталог наполняется. Здесь появятся товары в наличии с фотографиями, описанием и актуальными ценами.</p></div></div></section>
-<section class="section" id="brands"><div class="section-head"><div><div class="eyebrow">02 / fashion houses</div><h2>Бренды</h2></div><div class="small">Официальные сайты</div></div><div class="brands-grid">
-<a class="brand-card" href="https://www.enfantsrichesdeprimes.com/" target="_blank" rel="noopener"><span>Los Angeles / Paris</span><strong>ENFANTS RICHES DÉPRIMÉS</strong><b>Официальный сайт ↗</b></a>
-<a class="brand-card" href="https://www.vetements.com/" target="_blank" rel="noopener"><span>Paris / Zurich</span><strong>VETEMENTS</strong><b>Официальный сайт ↗</b></a>
-<a class="brand-card" href="https://www.rickowens.eu/" target="_blank" rel="noopener"><span>Paris / Italy</span><strong>RICK OWENS</strong><b>Официальный сайт ↗</b></a>
-<a class="brand-card" href="https://www.chromehearts.com/" target="_blank" rel="noopener"><span>Los Angeles</span><strong>CHROME HEARTS</strong><b>Официальный сайт ↗</b></a>
-</div></section>
+
 <section class="section" id="contacts"><div class="section-head"><div><div class="eyebrow">02 / связь</div><h2>Контакты</h2></div><div class="small">По вопросам наличия и покупки</div></div><div class="contact-grid">
 <div class="contact"><span>Продавец / Telegram</span><strong><a href="https://t.me/ya1ex1" target="_blank" rel="noopener">@ya1ex1 ↗</a></strong></div>
 <div class="contact"><span>Telegram-канал</span><strong><a href="https://t.me/arcstoretm" target="_blank" rel="noopener">@arcstoretm ↗</a></strong></div>
@@ -42,4 +50,15 @@ footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--m
 <div class="contact"><span>Телефон</span><strong><a href="tel:+99365665796">+993 65 665 796 ↗</a></strong></div>
 </div></section>
 </main><footer><span>ARC STORE © 2026</span><span>ARCHIVE / UNDERGROUND</span></footer>
-</body></html>
+<script>
+const drawer=document.getElementById('drawer'),shade=document.getElementById('drawerShade');
+const contactsPanel=document.getElementById('drawerContacts'),brandsPanel=document.getElementById('drawerBrands');
+function openMenu(){drawer.classList.add('open');shade.classList.add('open');drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeMenu(){drawer.classList.remove('open');shade.classList.remove('open');drawer.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.getElementById('menuOpen').addEventListener('click',openMenu);
+document.getElementById('menuClose').addEventListener('click',closeMenu);
+shade.addEventListener('click',closeMenu);
+document.getElementById('showBrands').addEventListener('click',()=>{contactsPanel.hidden=true;brandsPanel.hidden=false});
+document.getElementById('backContacts').addEventListener('click',()=>{brandsPanel.hidden=true;contactsPanel.hidden=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+</script></body></html>
