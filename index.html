@@ -52,6 +52,11 @@ footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--m
 @media(max-width:650px){.fashion-editorial{padding:30px 6vw 55px}.editorial-slider{height:125vw;min-height:420px;max-height:620px}.editorial-caption{left:16px;bottom:18px;font-size:10px}.editorial-controls{margin-top:12px}.editorial-arrow{width:44px;height:40px}}
 
 
+/* Subtle VHS tape texture */
+body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.045) 0px,rgba(255,255,255,.045) 1px,transparent 1px,transparent 3px),linear-gradient(90deg,rgba(255,0,30,.018),transparent 28%,transparent 72%,rgba(0,170,255,.018)),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.32) 100%);opacity:.42;animation:vhs-flicker .16s steps(2,end) infinite}
+@keyframes vhs-flicker{0%{opacity:.36}50%{opacity:.44}100%{opacity:.39}}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+
 /* Falling snow overlay */
 .snowfall{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none}
 .snowflake{position:absolute;top:-12vh;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:var(--opacity);box-shadow:0 0 5px rgba(255,255,255,.35);will-change:transform;animation:snow-fall var(--duration) linear var(--delay) infinite}
