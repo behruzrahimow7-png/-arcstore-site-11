@@ -47,7 +47,7 @@ footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--m
 <a href="https://www.chromehearts.com/" target="_blank" rel="noopener">CHROME HEARTS<span>Официальный сайт ↗</span></a>
 </div></div></aside>
 <main>
-<section class="scroll-film" id="scrollFilm" aria-label="Fashion film"><div class="film-sticky"><video id="fashionFilm" muted playsinline preload="auto"><source src="https://videos.pexels.com/video-files/9511841/9511841-uhd_4096_2160_25fps.mp4" type="video/mp4"></video><div class="film-grain"></div></div></section>
+
 
 
 
@@ -73,9 +73,7 @@ footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--m
 <a class="editorial-slide" href="https://www.pexels.com/photo/high-fashion-editorial-with-avant-garde-design-33798228/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/33798228/pexels-photo-33798228.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Avant-garde black and white fashion editorial" loading="lazy"><span class="editorial-caption">11 / AVANT GARDE<small>EDITORIAL STUDY</small></span></a></div><div class="editorial-controls"><div class="editorial-arrows"><button class="editorial-arrow" id="editorialPrev" aria-label="Предыдущее фото">←</button><button class="editorial-arrow" id="editorialNext" aria-label="Следующее фото">→</button></div><div class="editorial-dots" id="editorialDots" aria-label="Выбрать фото"></div></div></section>
 <footer><span>ARC STORE © 2026</span><span class="opening-date">OPENED · AUGUST 28, 2026</span><span>ARCHIVE / UNDERGROUND</span></footer>
 <script>
-// The runway video is scrubbed by scroll: down = forward, up = rewind.
-const filmSection=document.getElementById('scrollFilm'),film=document.getElementById('fashionFilm');
-if(filmSection&&film){let filmFrame=0;const syncFilm=()=>{if(!Number.isFinite(film.duration)||!film.duration)return;const rect=filmSection.getBoundingClientRect();const travel=filmSection.offsetHeight-window.innerHeight;const progress=Math.min(1,Math.max(0,-rect.top/Math.max(1,travel)));const target=progress*film.duration;if(Math.abs(film.currentTime-target)>.08&&!film.seeking)film.currentTime=target;};film.addEventListener('loadedmetadata',syncFilm);film.addEventListener('canplay',syncFilm);window.addEventListener('scroll',()=>{if(!filmFrame)filmFrame=requestAnimationFrame(()=>{syncFilm();filmFrame=0})},{passive:true});window.addEventListener('resize',syncFilm);}
+
 
 const drawer=document.getElementById('drawer'),shade=document.getElementById('drawerShade');
 const contactsPanel=document.getElementById('drawerContacts'),brandsPanel=document.getElementById('drawerBrands');
