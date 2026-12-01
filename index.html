@@ -51,10 +51,10 @@ footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--m
 <a href="tel:+99365665796">Телефон<span>+993 65 665 796</span></a>
 </div><button class="drawer-action" id="showBrands">популярные бренды →</button></div>
 <div class="drawer-panel" id="drawerBrands" hidden><button class="drawer-back" id="backContacts">← контакты</button><h3>Популярные бренды</h3><div class="drawer-links">
-<a href="#erd-site" id="openErd">ENFANTS RICHES DÉPRIMÉS<span>Открыть внутри ARC STORE ↗</span></a>
-<a href="https://www.vetements.com/" target="_blank" rel="noopener">VETEMENTS<span>Официальный сайт ↗</span></a>
-<a href="https://www.rickowens.eu/" target="_blank" rel="noopener">RICK OWENS<span>Официальный сайт ↗</span></a>
-<a href="https://www.chromehearts.com/" target="_blank" rel="noopener">CHROME HEARTS<span>Официальный сайт ↗</span></a>
+<a href="https://www.enfantsrichesdeprimes.com/" class="embed-brand" data-title="ENFANTS RICHES DÉPRIMÉS">ENFANTS RICHES DÉPRIMÉS<span>Открыть внутри ARC STORE ↗</span></a>
+<a href="https://www.vetements.com/" class="embed-brand" data-title="VETEMENTS">VETEMENTS<span>Открыть внутри ARC STORE ↗</span></a>
+<a href="https://www.rickowens.eu/" class="embed-brand" data-title="RICK OWENS">RICK OWENS<span>Открыть внутри ARC STORE ↗</span></a>
+<a href="https://www.chromehearts.com/" class="embed-brand" data-title="CHROME HEARTS">CHROME HEARTS<span>Открыть внутри ARC STORE ↗</span></a>
 </div></div></aside>
 <main>
 
@@ -81,7 +81,7 @@ footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--m
 <a class="editorial-slide" href="https://www.pexels.com/photo/artistic-black-and-white-fashion-photography-33288595/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/33288595/pexels-photo-33288595.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Black and white avant-garde fashion" loading="lazy"><span class="editorial-caption">09 / MONOCHROME<small>FORM & MOVEMENT</small></span></a>
 <a class="editorial-slide" href="https://www.pexels.com/photo/striking-black-and-white-fashion-portrait-32153982/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/32153982/pexels-photo-32153982.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Black and white fashion portrait" loading="lazy"><span class="editorial-caption">10 / PORTRAIT<small>NOCTURNE</small></span></a>
 <a class="editorial-slide" href="https://www.pexels.com/photo/high-fashion-editorial-with-avant-garde-design-33798228/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/33798228/pexels-photo-33798228.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Avant-garde black and white fashion editorial" loading="lazy"><span class="editorial-caption">11 / AVANT GARDE<small>EDITORIAL STUDY</small></span></a></div><div class="editorial-controls"><div class="editorial-arrows"><button class="editorial-arrow" id="editorialPrev" aria-label="Предыдущее фото">←</button><button class="editorial-arrow" id="editorialNext" aria-label="Следующее фото">→</button></div><div class="editorial-dots" id="editorialDots" aria-label="Выбрать фото"></div></div></section>
-<div class="erd-view" id="erdView" aria-hidden="true"><div class="erd-toolbar"><button class="erd-home" id="erdHome" aria-label="Вернуться на главную">⌂ <span>ДОМОЙ</span></button><span class="erd-label">ENFANTS RICHES DÉPRIMÉS / OFFICIAL SITE</span></div><div class="erd-fallback">Если сайт не загрузился, <a href="https://www.enfantsrichesdeprimes.com/" target="_blank" rel="noopener">открой ERD отдельно ↗</a></div><iframe class="erd-frame" id="erdFrame" title="ENFANTS RICHES DÉPRIMÉS official website" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><footer><span>ARC STORE © 2026</span><span class="opening-date">OPENED · AUGUST 28, 2026</span><span>ARCHIVE / UNDERGROUND</span></footer>
+<div class="erd-view" id="erdView" aria-hidden="true"><div class="erd-toolbar"><button class="erd-home" id="erdHome" aria-label="Вернуться на главную">⌂ <span>ДОМОЙ</span></button><span class="erd-label" id="embedLabel">BRAND / OFFICIAL SITE</span></div><div class="erd-fallback">Если сайт запрещает открытие внутри окна, <a id="embedFallback" href="https://www.enfantsrichesdeprimes.com/" target="_blank" rel="noopener">открой отдельно ↗</a></div><iframe class="erd-frame" id="erdFrame" title="Официальный сайт бренда" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><footer><span>ARC STORE © 2026</span><span class="opening-date">OPENED · AUGUST 28, 2026</span><span>ARCHIVE / UNDERGROUND</span></footer>
 <script>
 
 
@@ -94,10 +94,10 @@ document.getElementById('menuClose').addEventListener('click',closeMenu);
 shade.addEventListener('click',closeMenu);
 document.getElementById('showBrands').addEventListener('click',()=>{contactsPanel.hidden=true;brandsPanel.hidden=false});
 document.getElementById('backContacts').addEventListener('click',()=>{brandsPanel.hidden=true;contactsPanel.hidden=false});
-const erdView=document.getElementById('erdView'),erdFrame=document.getElementById('erdFrame');
-function openErd(){closeMenu();erdFrame.src='https://www.enfantsrichesdeprimes.com/';erdView.classList.add('open');erdView.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+const erdView=document.getElementById('erdView'),erdFrame=document.getElementById('erdFrame'),embedLabel=document.getElementById('embedLabel'),embedFallback=document.getElementById('embedFallback');
+function openBrandSite(url,title){closeMenu();erdFrame.src=url;embedLabel.textContent=title+' / OFFICIAL SITE';embedFallback.href=url;embedFallback.textContent='открой '+title+' отдельно ↗';erdView.classList.add('open');erdView.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 function closeErd(){erdView.classList.remove('open');erdView.setAttribute('aria-hidden','true');erdFrame.src='';document.body.style.overflow=''}
-document.getElementById('openErd').addEventListener('click',e=>{e.preventDefault();openErd()});
+document.querySelectorAll('.embed-brand').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();openBrandSite(link.href,link.dataset.title)}));
 document.getElementById('erdHome').addEventListener('click',closeErd);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 const editorialSlides=[...document.querySelectorAll('.editorial-slide')],editorialDots=document.getElementById('editorialDots'),editorialCounter=document.getElementById('editorialCounter');let editorialIndex=0;editorialSlides.forEach((slide,i)=>{const dot=document.createElement('button');dot.className='editorial-dot'+(i===0?' active':'');dot.setAttribute('aria-label','Фото '+(i+1));dot.addEventListener('click',()=>showEditorial(i));editorialDots.appendChild(dot)});function showEditorial(i){editorialIndex=(i+editorialSlides.length)%editorialSlides.length;editorialSlides.forEach((slide,n)=>slide.classList.toggle('active',n===editorialIndex));[...editorialDots.children].forEach((dot,n)=>dot.classList.toggle('active',n===editorialIndex));editorialCounter.textContent=String(editorialIndex+1).padStart(2,'0')+' / '+String(editorialSlides.length).padStart(2,'0')}document.getElementById('editorialPrev').addEventListener('click',()=>showEditorial(editorialIndex-1));document.getElementById('editorialNext').addEventListener('click',()=>showEditorial(editorialIndex+1));
