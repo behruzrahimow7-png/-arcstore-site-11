@@ -39,8 +39,10 @@ footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--m
 .editorial-head .eyebrow{margin:0}
 .editorial-counter{font-size:11px;letter-spacing:.16em;color:var(--muted);white-space:nowrap}
 .editorial-slider{position:relative;width:100%;height:min(72vw,680px);min-height:360px;background:#000;overflow:hidden}
-.editorial-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease}
-.editorial-slide.active{opacity:1;visibility:visible}
+.editorial-slide{position:absolute;inset:0 auto 0 0;width:88%;opacity:0;visibility:hidden;transform:translateX(110%);transition:transform .58s cubic-bezier(.22,.72,.18,1),opacity .35s ease;will-change:transform}
+.editorial-slide.active{opacity:1;visibility:visible;transform:translateX(0)}
+.editorial-slide.next{opacity:.62;visibility:visible;transform:translateX(100%)}
+.editorial-slide.prev{opacity:.28;visibility:visible;transform:translateX(-100%)}
 .editorial-slide img{width:100%;height:100%;object-fit:cover;display:block}
 .editorial-caption{position:absolute;z-index:1;left:28px;bottom:25px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#eee}
 .editorial-caption small{display:block;color:#bbb;margin-top:8px;font-size:10px;letter-spacing:.13em}
@@ -166,8 +168,8 @@ document.getElementById('erdHome').addEventListener('click',closeErd);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeCatalog()}});
 
 const editorialSlides=[...document.querySelectorAll('.editorial-slide')],editorialDots=document.getElementById('editorialDots'),editorialCounter=document.getElementById('editorialCounter');let editorialIndex=0;
-editorialSlides.forEach((slide,i)=>{const dot=document.createElement('button');dot.className='editorial-dot'+(i===0?' active':'');dot.setAttribute('aria-label','Фото '+(i+1));dot.addEventListener('click',()=>showEditorial(i));editorialDots.appendChild(dot)});
-function showEditorial(i){editorialIndex=(i+editorialSlides.length)%editorialSlides.length;editorialSlides.forEach((slide,n)=>slide.classList.toggle('active',n===editorialIndex));[...editorialDots.children].forEach((dot,n)=>dot.classList.toggle('active',n===editorialIndex));editorialCounter.textContent=String(editorialIndex+1).padStart(2,'0')+' / '+String(editorialSlides.length).padStart(2,'0')}
+editorialSlides.forEach((slide,i)=>{if(i===1)slide.classList.add('next');if(i===editorialSlides.length-1)slide.classList.add('prev');const dot=document.createElement('button');dot.className='editorial-dot'+(i===0?' active':'');dot.setAttribute('aria-label','Фото '+(i+1));dot.addEventListener('click',()=>showEditorial(i));editorialDots.appendChild(dot)});
+function showEditorial(i){editorialIndex=(i+editorialSlides.length)%editorialSlides.length;editorialSlides.forEach((slide,n)=>{slide.classList.toggle('active',n===editorialIndex);slide.classList.toggle('next',n===(editorialIndex+1)%editorialSlides.length);slide.classList.toggle('prev',n===(editorialIndex-1+editorialSlides.length)%editorialSlides.length)});[...editorialDots.children].forEach((dot,n)=>dot.classList.toggle('active',n===editorialIndex));editorialCounter.textContent=String(editorialIndex+1).padStart(2,'0')+' / '+String(editorialSlides.length).padStart(2,'0')}
 document.getElementById('editorialPrev').addEventListener('click',()=>showEditorial(editorialIndex-1));document.getElementById('editorialNext').addEventListener('click',()=>showEditorial(editorialIndex+1));
 const editorialSlider=document.getElementById('editorialSlider');
 let editorialTouchStartX=0,editorialTouchStartY=0;
