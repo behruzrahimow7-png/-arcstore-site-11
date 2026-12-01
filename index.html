@@ -52,10 +52,19 @@ footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--m
 @media(max-width:650px){.fashion-editorial{padding:30px 6vw 55px}.editorial-slider{height:125vw;min-height:420px;max-height:620px}.editorial-caption{left:16px;bottom:18px;font-size:10px}.editorial-controls{margin-top:12px}.editorial-arrow{width:44px;height:40px}}
 
 
-/* Subtle VHS tape texture */
-body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.045) 0px,rgba(255,255,255,.045) 1px,transparent 1px,transparent 3px),linear-gradient(90deg,rgba(255,0,30,.018),transparent 28%,transparent 72%,rgba(0,170,255,.018)),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.32) 100%);opacity:.42;animation:vhs-flicker .16s steps(2,end) infinite}
-@keyframes vhs-flicker{0%{opacity:.36}50%{opacity:.44}100%{opacity:.39}}
-@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+/* VHS background: analog grain, scanlines and a slow tracking band */
+body{background-color:#030303;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0px,rgba(255,255,255,.025) 1px,transparent 1px,transparent 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0px,transparent 2px,transparent 5px),radial-gradient(ellipse at 50% 40%,#171717 0%,#080808 48%,#000 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");background-size:180px 180px;opacity:.16;mix-blend-mode:screen}
+body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.045),rgba(255,255,255,.012),transparent);animation:vhs-tracking 11s linear infinite;opacity:.65}
+@keyframes vhs-tracking{0%{transform:translateY(-15vh)}100%{transform:translateY(150vh)}}
+@media(prefers-reduced-motion:reduce){body::after{animation:none;display:none}}
+
+.catalog-float{position:fixed;right:22px;bottom:22px;z-index:12;display:flex;align-items:center;gap:11px;padding:13px 17px;border:1px solid rgba(235,233,226,.48);background:rgba(8,8,8,.88);backdrop-filter:blur(12px);color:#eee;font:600 10px "Space Grotesk",Arial,sans-serif;letter-spacing:.18em;cursor:pointer;box-shadow:0 5px 28px #0009;transition:transform .25s,background .25s,border-color .25s}
+.catalog-float:hover{background:#e9e7e2;color:#090909;border-color:#e9e7e2;transform:translateY(-3px)}.catalog-float-dots{font-size:12px;letter-spacing:2px;transform:rotate(90deg)}
+.catalog-panel-shade{position:fixed;inset:0;z-index:29;background:#000b;opacity:0;visibility:hidden;transition:.25s}.catalog-panel-shade.open{opacity:1;visibility:visible}
+.catalog-panel{position:fixed;z-index:30;right:0;bottom:0;left:0;max-height:78vh;overflow:auto;background:rgba(7,7,7,.97);border-top:1px solid #454545;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:25px 8vw 42px;backdrop-filter:blur(18px)}.catalog-panel.open{transform:translateY(0)}
+.catalog-panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:18px}.catalog-panel-head button{background:none;border:0;color:#eee;font-size:30px;cursor:pointer}.catalog-panel-body{max-width:760px;margin:42px auto 16px}.catalog-panel-body h2{font-size:clamp(44px,8vw,86px);letter-spacing:-.07em;margin:12px 0 20px}.catalog-panel-body p{max-width:520px;color:#aaa;line-height:1.8}.catalog-panel-note{display:block;margin-top:28px;color:#777;font-size:10px;letter-spacing:.18em}
+@media(max-width:650px){.catalog-float{right:14px;bottom:16px;padding:12px 14px}.catalog-panel{padding:20px 6vw 34px;max-height:82vh}.catalog-panel-body{margin-top:32px}}
 
 /* Falling snow overlay */
 .snowfall{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none}
@@ -68,9 +77,11 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;back
 </head>
 <body>
 <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+<button class="catalog-float" id="catalogFloat" aria-label="Открыть каталог"><span class="catalog-float-dots">•••</span><span>КАТАЛОГ</span></button>
+<div class="catalog-panel-shade" id="catalogShade"></div><aside class="catalog-panel" id="catalogPanel" aria-hidden="true"><div class="catalog-panel-head"><span class="eyebrow">ARC STORE / CATALOGUE</span><button id="catalogClose" aria-label="Закрыть каталог">×</button></div><div class="catalog-panel-body"><div class="eyebrow">01 / АССОРТИМЕНТ</div><h2>Каталог</h2><p>Каталог наполняется. Здесь появятся товары в наличии с фотографиями, описанием и актуальными ценами.</p><span class="catalog-panel-note">ОДЕЖДА · АКСЕССУАРЫ · ПАРФЮМ</span></div></aside>
 
 <header><div class="header-left"><button class="menu-toggle" id="menuOpen" aria-label="Открыть меню"><i></i><i></i><i></i></button><a class="brand" href="#">ARC STORE</a></div><span class="small">Туркменистан</span></header>
-<div class="drawer-shade" id="drawerShade"></div><aside class="drawer" id="drawer" aria-hidden="true"><div class="drawer-top"><span class="drawer-title">ARC STORE / MENU</span><button class="drawer-close" id="menuClose" aria-label="Закрыть меню">×</button></div><div class="drawer-panel" id="drawerContacts"><h3>Контакты</h3><div class="drawer-links">
+<div class="drawer-shade" id="drawerShade"></div><aside class="drawer" id="drawer" aria-hidden="true"><div class="drawer-top"><span class="drawer-title">ARC STORE / MENU</span><button class="drawer-close" id="menuClose" aria-label="Закрыть меню">×</button></div><div class="drawer-panel" id="drawerContacts"><h3>Меню</h3><div class="drawer-links"><a href="#catalogue" id="drawerCatalogueLink">Каталог<span>Открыть ассортимент</span></a><a href="#contacts" id="drawerContactsLink">Контакты<span>Связаться с ARC STORE</span></a></div><h3 style="margin-top:30px">Контакты</h3><div class="drawer-links">
 <a href="https://t.me/ya1ex1" target="_blank" rel="noopener">Telegram продавца<span>@ya1ex1</span></a>
 <a href="https://t.me/arcstoretm" target="_blank" rel="noopener">Telegram-канал<span>@arcstoretm</span></a>
 <a href="https://www.tiktok.com/@archive_shoptm?_r=1&_t=ZN-9BrZfOCzhmo" target="_blank" rel="noopener">TikTok<span>@archive_shoptm</span></a>
@@ -134,6 +145,15 @@ for(let i=0;i<snowCount;i++){
 
 
 
+const catalogPanel=document.getElementById('catalogPanel'),catalogShade=document.getElementById('catalogShade');
+function openCatalog(){catalogPanel.classList.add('open');catalogShade.classList.add('open');catalogPanel.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeCatalog(){catalogPanel.classList.remove('open');catalogShade.classList.remove('open');catalogPanel.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.getElementById('catalogFloat').addEventListener('click',openCatalog);
+document.getElementById('catalogClose').addEventListener('click',closeCatalog);
+catalogShade.addEventListener('click',closeCatalog);
+document.getElementById('drawerCatalogueLink').addEventListener('click',e=>{e.preventDefault();closeMenu();openCatalog()});
+document.getElementById('drawerContactsLink').addEventListener('click',e=>{e.preventDefault();closeMenu();document.getElementById('contacts').scrollIntoView({behavior:'smooth'})});
+
 const drawer=document.getElementById('drawer'),shade=document.getElementById('drawerShade');
 const contactsPanel=document.getElementById('drawerContacts'),brandsPanel=document.getElementById('drawerBrands');
 function openMenu(){drawer.classList.add('open');shade.classList.add('open');drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
@@ -148,7 +168,7 @@ function openBrandSite(url,title){closeMenu();erdFrame.src=url;embedLabel.textCo
 function closeErd(){erdView.classList.remove('open');erdView.setAttribute('aria-hidden','true');erdFrame.src='';document.body.style.overflow=''}
 document.querySelectorAll('.embed-brand').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();openBrandSite(link.href,link.dataset.title)}));
 document.getElementById('erdHome').addEventListener('click',closeErd);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeCatalog()}});
 
 const editorialSlides=[...document.querySelectorAll('.editorial-slide')],editorialDots=document.getElementById('editorialDots'),editorialCounter=document.getElementById('editorialCounter');let editorialIndex=0;
 editorialSlides.forEach((slide,i)=>{const dot=document.createElement('button');dot.className='editorial-dot'+(i===0?' active':'');dot.setAttribute('aria-label','Фото '+(i+1));dot.addEventListener('click',()=>showEditorial(i));editorialDots.appendChild(dot)});
