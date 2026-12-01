@@ -20,6 +20,18 @@ h1{font-size:clamp(58px,11vw,154px);line-height:.82;letter-spacing:-.09em;margin
 .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}.contact{background:var(--bg);padding:30px;min-height:118px}.contact span{display:block;color:var(--muted);font-size:12px;letter-spacing:.17em;text-transform:uppercase;margin-bottom:15px}.contact strong{font-size:19px;font-weight:500}.contact a:hover{color:#aaa}
 footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
 @media(max-width:650px){.brands-grid{grid-template-columns:1fr}.brand-card{min-height:125px}header{padding:0 6vw}.nav{gap:16px;font-size:11px}.hero{min-height:590px;padding:9vh 6vw 7vh}.hero:after{width:68vw;right:-7%;top:24%}.hero-bottom{align-items:start;flex-direction:column;gap:12px}.hero-bottom p{font-size:16px}.section{padding:62px 6vw}.section-head{align-items:start;flex-direction:column}.contact-grid{grid-template-columns:1fr}.contact{min-height:100px;padding:25px}footer{padding:24px 6vw;gap:16px;flex-wrap:wrap}}
+
+.fashion-editorial{padding:22px 8vw 78px;border-bottom:1px solid var(--line)}
+.editorial-grid{display:grid;grid-template-columns:1.15fr .85fr 1fr;grid-template-rows:260px 260px;gap:12px}
+.editorial-shot{position:relative;overflow:hidden;background:#171615;min-height:0}
+.editorial-shot:first-child{grid-row:span 2}
+.editorial-shot img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.08) brightness(.78);transition:transform .7s ease,filter .5s ease}
+.editorial-shot:hover img{transform:scale(1.04);filter:grayscale(.55) contrast(1.08) brightness(.9)}
+.editorial-shot:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,transparent 42%);pointer-events:none}
+.editorial-caption{position:absolute;z-index:1;left:18px;bottom:17px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#eee}
+.editorial-caption small{display:block;color:#bbb;margin-top:7px;font-size:9px;letter-spacing:.13em}
+@media(max-width:650px){.fashion-editorial{padding:12px 6vw 55px}.editorial-grid{grid-template-columns:1fr 1fr;grid-template-rows:240px 170px 170px;gap:8px}.editorial-shot:first-child{grid-row:span 2}.editorial-shot:nth-child(4){grid-column:span 2}.editorial-caption{left:11px;bottom:12px;font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -40,6 +52,18 @@ footer{padding:28px 8vw;display:flex;justify-content:space-between;color:var(--m
 </div></div></aside>
 <main>
 <section class="hero"><div class="eyebrow">ARCHIVE / VINTAGE / UNDERGROUND</div><h1>NOT FOR<br><span>EVERYONE.</span></h1><div class="hero-bottom"><p>Одежда, аксессуары и предметы с характером. Архивная и альтернативная эстетика.</p><div class="small">ASHGABAT · TURKMENISTAN<br>EST. ARC STORE</div></div></section>
+
+<section class="fashion-editorial" aria-label="Fashion editorial">
+<div class="eyebrow" style="margin:0 0 16px">VISUAL ARCHIVE / SELECTED FRAMES</div>
+<div class="editorial-grid">
+<a class="editorial-shot" href="https://www.pexels.com/photo/edgy-fashion-model-in-urban-industrial-setting-29627656/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/29627656/pexels-photo-29627656.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Fashion editorial in an industrial setting" loading="lazy"><span class="editorial-caption">01 / INDUSTRIAL FORM<small>ALTERNATIVE FASHION</small></span></a>
+<a class="editorial-shot" href="https://www.pexels.com/photo/model-wearing-alternative-fashion-standing-on-black-background-14015387/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/14015387/pexels-photo-14015387.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Alternative fashion against a black background" loading="lazy"><span class="editorial-caption">02 / DARK MATTER<small>BLACK ON BLACK</small></span></a>
+<a class="editorial-shot" href="https://www.pexels.com/photo/a-model-in-a-black-outfit-on-a-runway-12515243/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/12515243/pexels-photo-12515243.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Black runway look" loading="lazy"><span class="editorial-caption">03 / RUNWAY STUDY<small>MONOCHROME</small></span></a>
+<a class="editorial-shot" href="https://www.pexels.com/photo/fashion-model-in-stylish-black-outfit-29669207/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/29669207/pexels-photo-29669207.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Fashion portrait in black styling" loading="lazy"><span class="editorial-caption">04 / SILHOUETTE<small>ARCHIVE MOOD</small></span></a>
+<a class="editorial-shot" href="https://www.pexels.com/photo/portrait-of-beautiful-fashion-model-on-black-background-7183641/" target="_blank" rel="noopener"><img src="https://images.pexels.com/photos/7183641/pexels-photo-7183641.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Fashion portrait on a dark background" loading="lazy"><span class="editorial-caption">05 / AFTER HOURS<small>EDITORIAL FRAME</small></span></a>
+</div>
+</section>
+
 <section class="section" id="catalogue"><div class="section-head"><div><div class="eyebrow">01 / ассортимент</div><h2>Каталог</h2></div><div class="small">Одежда · Аксессуары · Парфюм</div></div><div class="catalogue"><div><div class="eyebrow">СКОРО</div><p>Каталог наполняется. Здесь появятся товары в наличии с фотографиями, описанием и актуальными ценами.</p></div></div></section>
 
 <section class="section" id="contacts"><div class="section-head"><div><div class="eyebrow">02 / связь</div><h2>Контакты</h2></div><div class="small">По вопросам наличия и покупки</div></div><div class="contact-grid">
