@@ -106,7 +106,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 .account-open{border:1px solid #555;background:#080808;color:#eee;padding:10px 13px;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.12em;cursor:pointer}
 .account-open:hover,.review-chip:hover{background:#e9e7e2;color:#080808}
 .product-card{position:relative}
-.review-chip{position:absolute;right:9px;bottom:9px;z-index:2;border:1px solid #aaa;background:#080808eF;color:#eee;padding:8px 10px;font:500 9px "IBM Plex Mono",monospace;letter-spacing:.1em;cursor:pointer}
+.modal-review-chip{position:static;display:inline-block;margin-top:20px;padding:11px 13px;font-size:10px}.review-chip{position:absolute;right:9px;bottom:9px;z-index:2;border:1px solid #aaa;background:#080808eF;color:#eee;padding:8px 10px;font:500 9px "IBM Plex Mono",monospace;letter-spacing:.1em;cursor:pointer}
 .review-overlay{position:fixed;inset:0;z-index:90;background:#000e;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
 .review-overlay.open{display:flex}
 .review-box{width:min(620px,100%);max-height:90vh;overflow:auto;background:#0b0b0b;border:1px solid #444;padding:22px}
@@ -201,6 +201,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
    <div class="size-title">ВЫБЕРИ РАЗМЕР / EU</div>
    <div class="size-grid" id="productSizes"></div>
    <p class="size-help" id="sizeHelp">Выбери размер от 36 до 48. Наличие конкретного размера уточняй у продавца.</p>
+   <button type="button" class="review-chip modal-review-chip" data-review-product="rick-owens-jumbo-laced">ОТЗЫВЫ О ТОВАРЕ</button>
    <a class="product-order" id="productOrder" href="https://t.me/ya1ex1" target="_blank" rel="noopener">УТОЧНИТЬ НАЛИЧИЕ ↗</a>
   </div>
  </div>
@@ -212,6 +213,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
   <div class="product-details"><div class="eyebrow">ADIDAS</div><h3>3-Stripes Track Jacket</h3><div class="product-price">━━ price: 525 TMT ━━</div>
    <div class="size-title">ВЫБЕРИ РАЗМЕР</div><div class="size-grid" id="adidasSizes"></div>
    <p class="size-help" id="adidasSizeHelp">Выбери размер от S до 3XL. Наличие уточняй у продавца.</p>
+   <button type="button" class="review-chip modal-review-chip" data-review-product="adidas-3-stripes-track-jacket">ОТЗЫВЫ О ТОВАРЕ</button>
    <a class="product-order" id="adidasOrder" href="https://t.me/ya1ex1" target="_blank" rel="noopener">УТОЧНИТЬ НАЛИЧИЕ ↗</a>
   </div>
  </div>
