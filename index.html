@@ -65,12 +65,12 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 @keyframes vhs-tracking{0%{transform:translateY(-15vh)}100%{transform:translateY(150vh)}}
 @media(prefers-reduced-motion:reduce){body::after{animation:none;display:none}}
 
-.catalog-float{position:fixed;right:22px;bottom:38px;z-index:12;display:flex;align-items:center;gap:11px;padding:13px 17px;border:1px solid rgba(235,233,226,.48);background:rgba(8,8,8,.88);backdrop-filter:blur(12px);color:#eee;font:600 10px "IBM Plex Mono",Arial,sans-serif;letter-spacing:.18em;cursor:pointer;box-shadow:0 5px 28px #0009;transition:transform .25s,background .25s,border-color .25s}
+.catalog-float{position:fixed;right:22px;bottom:62px;z-index:12;display:flex;align-items:center;gap:11px;padding:13px 17px;border:1px solid rgba(235,233,226,.48);background:rgba(8,8,8,.88);backdrop-filter:blur(12px);color:#eee;font:600 10px "IBM Plex Mono",Arial,sans-serif;letter-spacing:.18em;cursor:pointer;box-shadow:0 5px 28px #0009;transition:transform .25s,background .25s,border-color .25s}
 .catalog-float:hover{background:#e9e7e2;color:#090909;border-color:#e9e7e2;transform:translateY(-3px)}.catalog-float-dots{font-size:12px;letter-spacing:2px;transform:rotate(90deg)}
 .catalog-panel-shade{position:fixed;inset:0;z-index:29;background:#000b;opacity:0;visibility:hidden;transition:.25s}.catalog-panel-shade.open{opacity:1;visibility:visible}
 .catalog-panel{position:fixed;z-index:30;right:0;bottom:0;left:0;max-height:78vh;overflow:auto;background:rgba(7,7,7,.97);border-top:1px solid #454545;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:25px 8vw 42px;backdrop-filter:blur(18px)}.catalog-panel.open{transform:translateY(0)}
 .catalog-panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:18px}.catalog-panel-head button{background:none;border:0;color:#eee;font-size:30px;cursor:pointer}.catalog-panel-body{max-width:760px;margin:42px auto 16px}.catalog-panel-body h2{font-size:clamp(44px,8vw,86px);letter-spacing:-.07em;margin:12px 0 20px}.catalog-panel-body p{max-width:520px;color:#aaa;line-height:1.8}.catalog-panel-note{display:block;margin-top:28px;color:#777;font-size:10px;letter-spacing:.18em}
-@media(max-width:650px){.catalog-float{right:14px;bottom:30px;padding:12px 14px}.catalog-panel{padding:20px 6vw 34px;max-height:82vh}.catalog-panel-body{margin-top:32px}}
+@media(max-width:650px){.catalog-float{right:14px;bottom:54px;padding:12px 14px}.catalog-panel{padding:20px 6vw 34px;max-height:82vh}.catalog-panel-body{margin-top:32px}}
 
 /* Falling snow overlay */
 .snowfall{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none}
