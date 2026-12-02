@@ -101,16 +101,42 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 .delivery-item p{margin:0;color:#aaa;font-size:12px;line-height:1.8}
 @media(max-width:650px){.delivery-grid{grid-template-columns:1fr}.delivery-item{min-height:unset;padding:23px}}
 </style>
+<style>
+/* Accounts and product reviews */
+.account-open{border:1px solid #555;background:#080808;color:#eee;padding:10px 13px;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.12em;cursor:pointer}
+.account-open:hover,.review-chip:hover{background:#e9e7e2;color:#080808}
+.product-card{position:relative}
+.review-chip{position:absolute;right:9px;bottom:9px;z-index:2;border:1px solid #aaa;background:#080808eF;color:#eee;padding:8px 10px;font:500 9px "IBM Plex Mono",monospace;letter-spacing:.1em;cursor:pointer}
+.review-overlay{position:fixed;inset:0;z-index:90;background:#000e;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.review-overlay.open{display:flex}
+.review-box{width:min(620px,100%);max-height:90vh;overflow:auto;background:#0b0b0b;border:1px solid #444;padding:22px}
+.review-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:14px;margin-bottom:18px}
+.review-head button{background:none;border:0;color:#eee;font-size:28px;cursor:pointer}
+.review-box h3{font-size:25px;margin:8px 0 18px}
+.review-box input,.review-box textarea{width:100%;background:#111;border:1px solid #444;color:#eee;padding:13px;margin:7px 0 12px;font:12px "IBM Plex Mono",monospace}
+.review-box textarea{min-height:100px;resize:vertical}
+.review-action{background:#e9e7e2;color:#080808;border:0;padding:13px 16px;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.1em;cursor:pointer;margin:8px 8px 8px 0}
+.review-secondary{background:#111;color:#eee;border:1px solid #555}
+.review-muted{color:#999;font-size:11px;line-height:1.7}
+.review-stars{display:flex;gap:8px;margin:12px 0 18px}
+.review-stars button{background:none;border:0;color:#777;font-size:29px;padding:0;cursor:pointer}
+.review-stars button.active{color:#eee}
+.review-item{border-top:1px solid #333;padding:14px 0}
+.review-item strong{font-size:12px}.review-item p{font-size:12px;line-height:1.7;color:#ccc;margin:8px 0}
+.review-switch{display:flex;gap:8px;margin-bottom:16px}
+.review-switch button{flex:1}
+@media(max-width:650px){.account-open{padding:9px;font-size:9px}.review-box{padding:17px}}
+</style>
 </head>
 <body>
 <div id="arcLoader" aria-label="Загрузка ARC STORE"><div class="loader-inner"><div class="eyebrow">ARCHIVE / UNDERGROUND</div><div class="loader-mark">ARC STORE</div><div class="loader-meta"><span>ASHGABAT · TM</span><span>EST. 2026</span></div><div class="loader-track"><div class="loader-progress"></div></div><div class="loader-status">LOADING ARCHIVE...</div></div></div>
 
 <div class="snowfall" id="snowfall" aria-hidden="true"></div>
 <button class="catalog-float" id="catalogFloat" aria-label="Открыть каталог"><span class="catalog-float-dots">•••</span><span>КАТАЛОГ</span></button>
-<div class="catalog-panel-shade" id="catalogShade"></div><aside class="catalog-panel" id="catalogPanel" aria-hidden="true"><div class="catalog-panel-head"><span class="eyebrow">ARC STORE / CATALOGUE</span><button id="catalogClose" aria-label="Закрыть каталог">×</button></div><div class="catalog-panel-body"><div class="eyebrow">01 / АССОРТИМЕНТ</div><h2>Каталог</h2><p>Выбери товар, чтобы посмотреть фотографии и размеры.</p><span class="catalog-panel-note">ОДЕЖДА · АКСЕССУАРЫ · ПАРФЮМ</span><button class="product-card" id="openJumboProductPanel"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><div class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>1300 TMT · 36–48</span></div></button><button class="product-card" id="openAdidasProductPanel"><img src="https://assets.adidas.com/images/h_2000%2Cf_auto%2Cq_auto%2Cfl_lossy%2Cc_fill%2Cg_auto/8d7b43159e2643c08d3fad250061730c_9366/Essentials_Warm-Up_3-Stripes_Track_Jacket_Black_H46099_01_laydown.jpg" alt="Adidas 3-Stripes Track Jacket"><div class="product-card-info"><strong>Adidas — 3-Stripes Track Jacket</strong><span>525 TMT · S–3XL</span></div></button>
+<div class="catalog-panel-shade" id="catalogShade"></div><aside class="catalog-panel" id="catalogPanel" aria-hidden="true"><div class="catalog-panel-head"><span class="eyebrow">ARC STORE / CATALOGUE</span><button id="catalogClose" aria-label="Закрыть каталог">×</button></div><div class="catalog-panel-body"><div class="eyebrow">01 / АССОРТИМЕНТ</div><h2>Каталог</h2><p>Выбери товар, чтобы посмотреть фотографии и размеры.</p><span class="catalog-panel-note">ОДЕЖДА · АКСЕССУАРЫ · ПАРФЮМ</span><button class="product-card" id="openJumboProductPanel"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><div class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>1300 TMT · 36–48</span></div><span class="review-chip" data-review-product="rick-owens-jumbo-laced">ОТЗЫВЫ</span></button><button class="product-card" id="openAdidasProductPanel"><img src="https://assets.adidas.com/images/h_2000%2Cf_auto%2Cq_auto%2Cfl_lossy%2Cc_fill%2Cg_auto/8d7b43159e2643c08d3fad250061730c_9366/Essentials_Warm-Up_3-Stripes_Track_Jacket_Black_H46099_01_laydown.jpg" alt="Adidas 3-Stripes Track Jacket"><div class="product-card-info"><strong>Adidas — 3-Stripes Track Jacket</strong><span>525 TMT · S–3XL</span></div><span class="review-chip" data-review-product="adidas-3-stripes-track-jacket">ОТЗЫВЫ</span></button>
 </div></aside>
 
-<header><div class="header-left"><button class="menu-toggle" id="menuOpen" aria-label="Открыть меню"><i></i><i></i><i></i></button><a class="brand" href="#">ARC STORE</a></div><span class="small">Туркменистан</span></header>
+<header><div class="header-left"><button class="menu-toggle" id="menuOpen" aria-label="Открыть меню"><i></i><i></i><i></i></button><a class="brand" href="#">ARC STORE</a></div><div style="display:flex;align-items:center;gap:12px"><span class="small">Туркменистан</span><button class="account-open" id="accountOpen">АККАУНТ</button></div></header>
 <div class="drawer-shade" id="drawerShade"></div><aside class="drawer" id="drawer" aria-hidden="true"><div class="drawer-top"><span class="drawer-title">ARC STORE / MENU</span><button class="drawer-close" id="menuClose" aria-label="Закрыть меню">×</button></div><div class="drawer-panel" id="drawerContacts"><h3>Меню</h3><div class="drawer-links"><a href="#catalogue" id="drawerCatalogueLink">Каталог<span>Выбрать категорию</span></a><a href="#delivery" id="drawerDeliveryLink">Доставка<span>Карго и доставка по Туркменистану</span></a><a href="#contacts" id="drawerContactsLink">Контакты<span>Связаться с ARC STORE</span></a></div><button class="drawer-action" id="showBrands">популярные бренды →</button></div>
 <div class="drawer-panel" id="drawerCategories" hidden><button class="drawer-back" id="backFromCategories">← назад</button><h3>Каталог</h3><div class="drawer-links">
 <a href="#catalogue" class="catalog-category" data-category="perfume">Парфюмы<span>Ароматы и парфюмерия</span></a>
@@ -193,7 +219,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 </div>
 
 
-<section class="section" id="catalogue"><div class="section-head"><div><div class="eyebrow">01 / ассортимент</div><h2>Каталог</h2></div><div class="small">Одежда · Аксессуары · Парфюм</div></div><div class="product-grid"><button class="product-card" id="openJumboProduct" data-category="shoes"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><div class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>В НАЛИЧИИ! · 1300 TMT · 36–48</span></div></button><button class="product-card" id="openAdidasProduct" data-category="tracktops"><img src="https://assets.adidas.com/images/h_2000%2Cf_auto%2Cq_auto%2Cfl_lossy%2Cc_fill%2Cg_auto/8d7b43159e2643c08d3fad250061730c_9366/Essentials_Warm-Up_3-Stripes_Track_Jacket_Black_H46099_01_laydown.jpg" alt="Adidas 3-Stripes Track Jacket"><div class="product-card-info"><strong>Adidas — 3-Stripes Track Jacket</strong><span>В НАЛИЧИИ! · 525 TMT · S–3XL</span></div></button>
+<section class="section" id="catalogue"><div class="section-head"><div><div class="eyebrow">01 / ассортимент</div><h2>Каталог</h2></div><div class="small">Одежда · Аксессуары · Парфюм</div></div><div class="product-grid"><button class="product-card" id="openJumboProduct" data-category="shoes"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><div class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>В НАЛИЧИИ! · 1300 TMT · 36–48</span></div><span class="review-chip" data-review-product="rick-owens-jumbo-laced">ОТЗЫВЫ</span></button><button class="product-card" id="openAdidasProduct" data-category="tracktops"><img src="https://assets.adidas.com/images/h_2000%2Cf_auto%2Cq_auto%2Cfl_lossy%2Cc_fill%2Cg_auto/8d7b43159e2643c08d3fad250061730c_9366/Essentials_Warm-Up_3-Stripes_Track_Jacket_Black_H46099_01_laydown.jpg" alt="Adidas 3-Stripes Track Jacket"><div class="product-card-info"><strong>Adidas — 3-Stripes Track Jacket</strong><span>В НАЛИЧИИ! · 525 TMT · S–3XL</span></div><span class="review-chip" data-review-product="adidas-3-stripes-track-jacket">ОТЗЫВЫ</span></button>
 </div><div class="catalog-more-wrap"><button class="catalog-more" id="catalogMore" type="button" hidden>ПОКАЗАТЬ ЕЩЁ</button></div></section>
 
 <section class="section" id="delivery"><div class="section-head"><div><div class="eyebrow">02 / доставка</div><h2>Доставка</h2></div><div class="small">Туркменистан</div></div><div class="delivery-grid"><div class="delivery-item"><b>КАРГО ВКЛЮЧЕНО</b><p>Все цены на сайте указаны с учётом карго. Дополнительная оплата за карго не требуется.</p></div><div class="delivery-item"><b>ДОСТАВКА ПО ТУРКМЕНИСТАНУ</b><p>Условия и стоимость доставки в ваш велаят уточняйте у продавца перед заказом.</p></div><div class="delivery-item"><b>КАК ЗАКАЗАТЬ</b><p>Напишите продавцу в Telegram, укажите товар и нужный размер. Подтвердим наличие и детали заказа.</p></div><div class="delivery-item"><b>ВОПРОСЫ ПО ЗАКАЗУ</b><p>По доставке, срокам и наличию: <a href="https://t.me/ya1ex1" target="_blank" rel="noopener">@ya1ex1 ↗</a></p></div></div></section>
@@ -224,7 +250,30 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 <div class="editorial-controls"><div class="editorial-arrows"><button class="editorial-arrow" id="editorialPrev" aria-label="Предыдущее фото">←</button><button class="editorial-arrow" id="editorialNext" aria-label="Следующее фото">→</button></div><div class="editorial-dots" id="editorialDots" aria-label="Выбрать фото"></div></div>
 </section>
 
-<div class="erd-view" id="erdView" aria-hidden="true"><div class="erd-toolbar"><button class="erd-home" id="erdHome" aria-label="Вернуться на главную">⌂ <span>ДОМОЙ</span></button><span class="erd-label" id="embedLabel">BRAND / OFFICIAL SITE</span></div><div class="erd-fallback">Если сайт запрещает открытие внутри окна, <a id="embedFallback" href="https://www.enfantsrichesdeprimes.com/" target="_blank" rel="noopener">открой отдельно ↗</a></div><iframe class="erd-frame" id="erdFrame" title="Официальный сайт бренда" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><footer><span>ARC STORE © 2026</span><a class="naga-mainer" href="https://www.dota2.com/hero/nagasiren?l=russian" target="_blank" rel="noopener">NAGA MAINER ↗</a><span class="opening-date">OPENED · AUGUST 28, 2026</span><span>ARCHIVE / UNDERGROUND</span></footer>
+<div class="erd-view" id="erdView" aria-hidden="true"><div class="erd-toolbar"><button class="erd-home" id="erdHome" aria-label="Вернуться на главную">⌂ <span>ДОМОЙ</span></button><span class="erd-label" id="embedLabel">BRAND / OFFICIAL SITE</span></div><div class="erd-fallback">Если сайт запрещает открытие внутри окна, <a id="embedFallback" href="https://www.enfantsrichesdeprimes.com/" target="_blank" rel="noopener">открой отдельно ↗</a></div><iframe class="erd-frame" id="erdFrame" title="Официальный сайт бренда" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="review-overlay" id="accountOverlay" aria-hidden="true"><div class="review-box">
+ <div class="review-head"><span class="eyebrow">ARC STORE / ACCOUNT</span><button type="button" data-close-overlay="accountOverlay">×</button></div>
+ <div id="accountLoggedOut">
+  <div class="review-switch"><button class="review-action" id="showLogin">ВОЙТИ</button><button class="review-action review-secondary" id="showSignup">РЕГИСТРАЦИЯ</button></div>
+  <h3 id="authTitle">Вход</h3>
+  <form id="authForm">
+   <div id="usernameField" hidden><label class="review-muted">НИКНЕЙМ</label><input id="authUsername" maxlength="24" autocomplete="username" placeholder="Ваш никнейм"></div>
+   <label class="review-muted">EMAIL</label><input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+   <label class="review-muted">ПАРОЛЬ</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Минимум 6 символов">
+   <button class="review-action" id="authSubmit" type="submit">ВОЙТИ</button>
+  </form><p class="review-muted" id="authMessage">Для регистрации понадобится email и пароль. Если подтверждение email включено, проверь почту.</p>
+ </div>
+ <div id="accountLoggedIn" hidden><h3 id="accountWelcome">Аккаунт</h3><p class="review-muted" id="accountEmail"></p><button class="review-action review-secondary" id="logoutButton">ВЫЙТИ</button></div>
+ </div></div>
+<div class="review-overlay" id="reviewsOverlay" aria-hidden="true"><div class="review-box">
+ <div class="review-head"><span class="eyebrow">ARC STORE / REVIEWS</span><button type="button" data-close-overlay="reviewsOverlay">×</button></div>
+ <h3 id="reviewsTitle">Отзывы</h3><div class="review-muted" id="reviewsSummary">Загрузка отзывов...</div>
+ <div id="reviewsList"></div><div style="border-top:1px solid #333;margin-top:16px;padding-top:15px">
+ <div class="eyebrow">ОСТАВИТЬ ОТЗЫВ</div><div class="review-stars" id="reviewStars" aria-label="Оценка от 1 до 5"><button type="button" data-rating="1">★</button><button type="button" data-rating="2">★</button><button type="button" data-rating="3">★</button><button type="button" data-rating="4">★</button><button type="button" data-rating="5">★</button></div>
+ <textarea id="reviewBody" maxlength="1500" placeholder="Поделись впечатлением о товаре..."></textarea><button class="review-action" id="sendReview">ОТПРАВИТЬ ОТЗЫВ</button><p class="review-muted" id="reviewMessage">Чтобы оставить отзыв, войди или зарегистрируйся.</p>
+ </div></div></div>
+<footer><span>ARC STORE © 2026</span><a class="naga-mainer" href="https://www.dota2.com/hero/nagasiren?l=russian" target="_blank" rel="noopener">NAGA MAINER ↗</a><span class="opening-date">OPENED · AUGUST 28, 2026</span><span>ARCHIVE / UNDERGROUND</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const arcLoader=document.getElementById('arcLoader');window.addEventListener('load',()=>setTimeout(()=>arcLoader&&arcLoader.classList.add('done'),1650));setTimeout(()=>arcLoader&&arcLoader.classList.add('done'),4200);
 const drawerDeliveryLink=document.getElementById('drawerDeliveryLink');if(drawerDeliveryLink)drawerDeliveryLink.addEventListener('click',e=>{e.preventDefault();closeMenu();document.getElementById('delivery').scrollIntoView({behavior:'smooth'})});
@@ -309,7 +358,30 @@ editorialSlider.addEventListener('mouseenter',()=>clearInterval(editorialAutopla
 editorialSlider.addEventListener('mouseleave',()=>{clearInterval(editorialAutoplay);editorialAutoplay=setInterval(()=>showEditorial(editorialIndex+1),3033)});
 editorialSlider.addEventListener('touchstart',()=>clearInterval(editorialAutoplay),{passive:true});
 
-
-
+/* Supabase account + shared reviews */
+const SUPABASE_URL='https://pgoramcdoazjxkwnlhxw.supabase.co';
+const SUPABASE_KEY='sb_publishable_4RtB9HEEOHCSZ3TlKyPQXg_-qvhKReW';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let authMode='login',activeReviewProduct=null,activeRating=5,currentProfile=null;
+const accountOverlay=document.getElementById('accountOverlay'),reviewsOverlay=document.getElementById('reviewsOverlay');
+function showOverlay(el){el.classList.add('open');el.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function hideOverlay(el){el.classList.remove('open');el.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.querySelectorAll('[data-close-overlay]').forEach(b=>b.addEventListener('click',()=>hideOverlay(document.getElementById(b.dataset.closeOverlay))));
+[accountOverlay,reviewsOverlay].forEach(el=>el.addEventListener('click',e=>{if(e.target===el)hideOverlay(el)}));
+function setAuthMode(mode){authMode=mode;document.getElementById('usernameField').hidden=mode!=='signup';document.getElementById('authTitle').textContent=mode==='signup'?'Регистрация':'Вход';document.getElementById('authSubmit').textContent=mode==='signup'?'СОЗДАТЬ АККАУНТ':'ВОЙТИ';document.getElementById('authPassword').autocomplete=mode==='signup'?'new-password':'current-password';document.getElementById('authMessage').textContent=mode==='signup'?'Используй действующий email: если подтверждение включено, Supabase отправит письмо.':'Введи email и пароль своего аккаунта.'}
+document.getElementById('showLogin').addEventListener('click',()=>setAuthMode('login'));
+document.getElementById('showSignup').addEventListener('click',()=>setAuthMode('signup'));
+document.getElementById('accountOpen').addEventListener('click',async()=>{showOverlay(accountOverlay);await refreshAccount()});
+async function refreshAccount(){const {data:{user}}=await sb.auth.getUser();const out=document.getElementById('accountLoggedOut'),inside=document.getElementById('accountLoggedIn');out.hidden=!!user;inside.hidden=!user;if(user){const {data:profile}=await sb.from('profiles').select('username').eq('id',user.id).maybeSingle();currentProfile=profile;document.getElementById('accountWelcome').textContent=profile?.username||'Аккаунт';document.getElementById('accountEmail').textContent=user.email||'';}else currentProfile=null}
+document.getElementById('authForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('authMessage'),email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;msg.textContent='Подожди...';let result;if(authMode==='signup'){const username=document.getElementById('authUsername').value.trim().replace(/^@/,'');if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(username)){msg.textContent='Ник: 3–24 символа, латиница, цифры, точка, _ или -.';return}result=await sb.auth.signUp({email,password,options:{data:{username:username}}});}else result=await sb.auth.signInWithPassword({email,password});if(result.error){msg.textContent=result.error.message;return}if(authMode==='signup'&&!result.data.session){msg.textContent='Аккаунт создан. Проверь почту и подтверди email, затем войди.';return}msg.textContent='Готово.';await refreshAccount();});
+document.getElementById('logoutButton').addEventListener('click',async()=>{await sb.auth.signOut();await refreshAccount()});
+sb.auth.onAuthStateChange(()=>{refreshAccount()});
+function productTitle(id){return id==='rick-owens-jumbo-laced'?'Rick Owens — Jumbo Laced Sneakers':'Adidas — 3-Stripes Track Jacket'}
+async function openReviews(productId){activeReviewProduct=productId;activeRating=5;document.getElementById('reviewsTitle').textContent=productTitle(productId);document.getElementById('reviewBody').value='';paintStars();showOverlay(reviewsOverlay);await loadReviews();const {data:{user}}=await sb.auth.getUser();document.getElementById('reviewMessage').textContent=user?'Твой отзыв будет опубликован после отправки.':'Чтобы оставить отзыв, войди или зарегистрируйся.'}
+async function loadReviews(){const list=document.getElementById('reviewsList'),summary=document.getElementById('reviewsSummary');list.innerHTML='';summary.textContent='Загрузка...';const {data:reviews,error}=await sb.from('reviews').select('id,user_id,rating,body,created_at').eq('product_id',activeReviewProduct).order('created_at',{ascending:false});if(error){summary.textContent='Не удалось загрузить отзывы: '+error.message;return}if(!reviews.length){summary.textContent='Пока нет отзывов. Будь первым.';return}const ids=[...new Set(reviews.map(r=>r.user_id))];const {data:profiles}=await sb.from('profiles').select('id,username').in('id',ids);const names=Object.fromEntries((profiles||[]).map(p=>[p.id,p.username]));const avg=reviews.reduce((n,r)=>n+r.rating,0)/reviews.length;summary.textContent='★ '+avg.toFixed(1)+' / 5 · '+reviews.length+' отзыв(ов)';reviews.forEach(r=>{const item=document.createElement('div');item.className='review-item';const name=document.createElement('strong');name.textContent=names[r.user_id]||'Покупатель';const stars=document.createElement('div');stars.className='review-muted';stars.textContent='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);const body=document.createElement('p');body.textContent=r.body;const date=document.createElement('div');date.className='review-muted';date.textContent=new Date(r.created_at).toLocaleDateString('ru-RU');item.append(name,stars,body,date);list.appendChild(item)})}
+function paintStars(){document.querySelectorAll('#reviewStars button').forEach(b=>b.classList.toggle('active',Number(b.dataset.rating)<=activeRating))}
+document.querySelectorAll('#reviewStars button').forEach(b=>b.addEventListener('click',()=>{activeRating=Number(b.dataset.rating);paintStars()}));
+document.getElementById('sendReview').addEventListener('click',async()=>{const msg=document.getElementById('reviewMessage'),body=document.getElementById('reviewBody').value.trim();const {data:{user}}=await sb.auth.getUser();if(!user){msg.textContent='Сначала войди в аккаунт.';showOverlay(accountOverlay);return}if(!body){msg.textContent='Напиши текст отзыва.';return}msg.textContent='Отправляем...';const {error}=await sb.from('reviews').insert({product_id:activeReviewProduct,user_id:user.id,rating:activeRating,body});if(error){msg.textContent='Ошибка: '+error.message;return}msg.textContent='Отзыв опубликован.';document.getElementById('reviewBody').value='';await loadReviews()});
+document.querySelectorAll('.review-chip').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openReviews(b.dataset.reviewProduct)}));
 
 </script></body></html>
