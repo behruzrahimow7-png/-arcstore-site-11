@@ -81,7 +81,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 <body>
 <div class="snowfall" id="snowfall" aria-hidden="true"></div>
 <button class="catalog-float" id="catalogFloat" aria-label="Открыть каталог"><span class="catalog-float-dots">•••</span><span>КАТАЛОГ</span></button>
-<div class="catalog-panel-shade" id="catalogShade"></div><aside class="catalog-panel" id="catalogPanel" aria-hidden="true"><div class="catalog-panel-head"><span class="eyebrow">ARC STORE / CATALOGUE</span><button id="catalogClose" aria-label="Закрыть каталог">×</button></div><div class="catalog-panel-body"><div class="eyebrow">01 / АССОРТИМЕНТ</div><h2>Каталог</h2><p>Каталог наполняется. Здесь появятся товары в наличии с фотографиями, описанием и актуальными ценами.</p><span class="catalog-panel-note">ОДЕЖДА · АКСЕССУАРЫ · ПАРФЮМ</span></div></aside>
+<div class="catalog-panel-shade" id="catalogShade"></div><aside class="catalog-panel" id="catalogPanel" aria-hidden="true"><div class="catalog-panel-head"><span class="eyebrow">ARC STORE / CATALOGUE</span><button id="catalogClose" aria-label="Закрыть каталог">×</button></div><div class="catalog-panel-body"><div class="eyebrow">01 / АССОРТИМЕНТ</div><h2>Каталог</h2><p>Выбери товар, чтобы посмотреть фотографии и размеры.</p><span class="catalog-panel-note">ОДЕЖДА · АКСЕССУАРЫ · ПАРФЮМ</span><button class="product-card" id="openJumboProductPanel"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><div class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>1300 TMT · 36–48</span></div></button></div></aside>
 
 <header><div class="header-left"><button class="menu-toggle" id="menuOpen" aria-label="Открыть меню"><i></i><i></i><i></i></button><a class="brand" href="#">ARC STORE</a></div><span class="small">Туркменистан</span></header>
 <div class="drawer-shade" id="drawerShade"></div><aside class="drawer" id="drawer" aria-hidden="true"><div class="drawer-top"><span class="drawer-title">ARC STORE / MENU</span><button class="drawer-close" id="menuClose" aria-label="Закрыть меню">×</button></div><div class="drawer-panel" id="drawerContacts"><h3>Меню</h3><div class="drawer-links"><a href="#catalogue" id="drawerCatalogueLink">Каталог<span>Открыть ассортимент</span></a><a href="#contacts" id="drawerContactsLink">Контакты<span>Связаться с ARC STORE</span></a></div><button class="drawer-action" id="showBrands">популярные бренды →</button></div>
@@ -92,11 +92,58 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 <a href="https://www.chromehearts.com/" class="embed-brand" data-title="CHROME HEARTS">CHROME HEARTS<span>Открыть внутри ARC STORE ↗</span></a>
 </div></div></aside>
 <main>
+<style>
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,360px));gap:16px}
+.product-card{border:1px solid #333;background:#080808;cursor:pointer;text-align:left;padding:0;color:#eee;font:inherit;transition:border-color .2s,transform .2s}
+.product-card:hover{border-color:#888;transform:translateY(-3px)}
+.product-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#111}
+.product-card-info{padding:18px}.product-card-info strong{display:block;font-size:17px;font-weight:500;margin-bottom:10px}.product-card-info span{font-size:12px;color:#aaa;letter-spacing:.08em}
+.product-modal{position:fixed;inset:0;z-index:70;background:#050505;display:none;overflow:auto;padding:18px 5vw 40px}
+.product-modal.open{display:block}.product-modal-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:14px;margin-bottom:24px}
+.product-modal-close{background:none;border:0;color:#eee;font-size:32px;cursor:pointer}
+.product-modal-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:34px;max-width:1180px;margin:0 auto}
+.product-gallery{min-width:0}.product-main-image{width:100%;height:min(68vh,700px);object-fit:contain;background:#101010;display:block}
+.product-thumbs{display:flex;gap:9px;overflow-x:auto;margin-top:10px;padding-bottom:8px}
+.product-thumb{width:76px;height:86px;flex:0 0 76px;border:1px solid #333;background:#111;padding:0;cursor:pointer;opacity:.65}
+.product-thumb.active{border-color:#eee;opacity:1}.product-thumb img{width:100%;height:100%;object-fit:cover}
+.product-details{padding:12px 0}.product-details h3{font-size:clamp(27px,4vw,46px);line-height:1.05;letter-spacing:-.06em;margin:14px 0}
+.product-price{font-size:16px;letter-spacing:.08em;margin:22px 0}
+.size-title{font-size:11px;color:#aaa;letter-spacing:.16em;margin:32px 0 13px}
+.size-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.size-option{border:1px solid #444;background:#0b0b0b;color:#eee;padding:13px 4px;font:12px "IBM Plex Mono",monospace;cursor:pointer}
+.size-option.active{background:#eee;color:#080808;border-color:#eee}
+.size-help{font-size:11px;color:#777;line-height:1.7;margin-top:14px}
+.product-order{display:block;margin-top:28px;padding:16px;border:1px solid #eee;text-align:center;font-size:12px;letter-spacing:.14em}
+@media(max-width:760px){.product-modal{padding:14px 5vw 32px}.product-modal-layout{grid-template-columns:1fr;gap:20px}.product-main-image{height:54vh;min-height:300px}.product-details{padding-top:0}}
+</style>
+<div class="product-modal" id="productModal" aria-hidden="true">
+ <div class="product-modal-top"><span class="eyebrow">ARC STORE / PRODUCT 001</span><button class="product-modal-close" id="productModalClose" aria-label="Закрыть">×</button></div>
+ <div class="product-modal-layout">
+  <div class="product-gallery">
+   <img class="product-main-image" id="productMainImage" src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Lace black sneakers">
+   <div class="product-thumbs" id="productThumbs">
+    <button class="product-thumb active" data-src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Black Jumbo Lace"></button>
+    <button class="product-thumb" data-src="https://cdna.lystit.com/520/650/n/photos/deliberti/241636f7/rick-owens-white-Jumbolace-Low-Sneaks-Sneakers-In-White-Leather.jpeg"><img src="https://cdna.lystit.com/520/650/n/photos/deliberti/241636f7/rick-owens-white-Jumbolace-Low-Sneaks-Sneakers-In-White-Leather.jpeg" alt="White Jumbo Lace"></button>
+    <button class="product-thumb" data-src="https://kith.com/cdn/shop/files/RR02D6893-LSAW2-911RickOwensJumboLacePaddedLowSneakersBlackMilkMilk_6049.jpg?v=1725632637&width=1920"><img src="https://kith.com/cdn/shop/files/RR02D6893-LSAW2-911RickOwensJumboLacePaddedLowSneakersBlackMilkMilk_6049.jpg?v=1725632637&width=1920" alt="Black Jumbo Lace front view"></button>
+    <button class="product-thumb" data-src="https://endlesssupply.com/cdn/shop/files/rick-owens-off-white-temple-jumbolace-low-sneaks-sneakers_138b9eaf-4e5b-4ef0-a364-154fa25467af.jpg?v=1771278662"><img src="https://endlesssupply.com/cdn/shop/files/rick-owens-off-white-temple-jumbolace-low-sneaks-sneakers_138b9eaf-4e5b-4ef0-a364-154fa25467af.jpg?v=1771278662" alt="Off-white Jumbo Lace"></button>
+   </div>
+  </div>
+  <div class="product-details">
+   <div class="eyebrow">RICK OWENS</div><h3>Jumbo Laced Sneakers</h3>
+   <div class="product-price">━━ price: 1300 TMT ━━</div>
+   <div class="size-title">ВЫБЕРИ РАЗМЕР / EU</div>
+   <div class="size-grid" id="productSizes"></div>
+   <p class="size-help" id="sizeHelp">Выбери размер от 36 до 48. Наличие конкретного размера уточняй у продавца.</p>
+   <a class="product-order" id="productOrder" href="https://t.me/ya1ex1" target="_blank" rel="noopener">УТОЧНИТЬ НАЛИЧИЕ ↗</a>
+  </div>
+ </div>
+</div>
 
 
 
 
-<section class="section" id="catalogue"><div class="section-head"><div><div class="eyebrow">01 / ассортимент</div><h2>Каталог</h2></div><div class="small">Одежда · Аксессуары · Парфюм</div></div><div class="catalogue"><div><div class="eyebrow">СКОРО</div><p>Каталог наполняется. Здесь появятся товары в наличии с фотографиями, описанием и актуальными ценами.</p></div></div></section>
+
+<section class="section" id="catalogue"><div class="section-head"><div><div class="eyebrow">01 / ассортимент</div><h2>Каталог</h2></div><div class="small">Одежда · Аксессуары · Парфюм</div></div><div class="product-grid"><button class="product-card" id="openJumboProduct"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><div class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>В НАЛИЧИИ! · 1300 TMT · 36–48</span></div></button></div></section>
 
 <section class="section" id="contacts"><div class="section-head"><div><div class="eyebrow">02 / связь</div><h2>Контакты</h2></div><div class="small">По вопросам наличия и покупки</div></div><div class="contact-grid">
 <div class="contact"><span>Продавец / Telegram</span><strong><a href="https://t.me/ya1ex1" target="_blank" rel="noopener">@ya1ex1 ↗</a></strong></div>
@@ -126,6 +173,16 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 
 <div class="erd-view" id="erdView" aria-hidden="true"><div class="erd-toolbar"><button class="erd-home" id="erdHome" aria-label="Вернуться на главную">⌂ <span>ДОМОЙ</span></button><span class="erd-label" id="embedLabel">BRAND / OFFICIAL SITE</span></div><div class="erd-fallback">Если сайт запрещает открытие внутри окна, <a id="embedFallback" href="https://www.enfantsrichesdeprimes.com/" target="_blank" rel="noopener">открой отдельно ↗</a></div><iframe class="erd-frame" id="erdFrame" title="Официальный сайт бренда" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><footer><span>ARC STORE © 2026</span><span class="opening-date">OPENED · AUGUST 28, 2026</span><span>ARCHIVE / UNDERGROUND</span></footer>
 <script>
+const productModal=document.getElementById('productModal');
+const sizeGrid=document.getElementById('productSizes');
+let selectedShoeSize=null;
+for(let size=36;size<=48;size++){const b=document.createElement('button');b.className='size-option';b.textContent=size;b.addEventListener('click',()=>{selectedShoeSize=size;[...sizeGrid.children].forEach(x=>x.classList.toggle('active',x===b));document.getElementById('sizeHelp').textContent='Выбран размер EU '+size+'. Наличие уточняется у продавца.';document.getElementById('productOrder').href='https://t.me/ya1ex1?text='+encodeURIComponent('Здравствуйте! Интересует Rick Owens Jumbo Laced Sneakers, размер EU '+size+', цена 1300 TMT.');});sizeGrid.appendChild(b)}
+function openJumbo(){productModal.classList.add('open');productModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeJumbo(){productModal.classList.remove('open');productModal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.getElementById('openJumboProduct').addEventListener('click',openJumbo);
+document.getElementById('openJumboProductPanel').addEventListener('click',openJumbo);
+document.getElementById('productModalClose').addEventListener('click',closeJumbo);
+document.querySelectorAll('.product-thumb').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('productMainImage').src=btn.dataset.src;document.querySelectorAll('.product-thumb').forEach(x=>x.classList.toggle('active',x===btn))}));
 const snowLayer=document.getElementById('snowfall');
 const snowCount=window.matchMedia('(max-width: 650px)').matches?34:58;
 for(let i=0;i<snowCount;i++){
@@ -165,7 +222,7 @@ function openBrandSite(url,title){closeMenu();erdFrame.src=url;embedLabel.textCo
 function closeErd(){erdView.classList.remove('open');erdView.setAttribute('aria-hidden','true');erdFrame.src='';document.body.style.overflow=''}
 document.querySelectorAll('.embed-brand').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();openBrandSite(link.href,link.dataset.title)}));
 document.getElementById('erdHome').addEventListener('click',closeErd);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeCatalog()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeCatalog();closeJumbo()}});
 
 const editorialSlides=[...document.querySelectorAll('.editorial-slide')],editorialDots=document.getElementById('editorialDots'),editorialCounter=document.getElementById('editorialCounter');let editorialIndex=0;
 editorialSlides.forEach((slide,i)=>{if(i===1)slide.classList.add('next');if(i===editorialSlides.length-1)slide.classList.add('prev');const dot=document.createElement('button');dot.className='editorial-dot'+(i===0?' active':'');dot.setAttribute('aria-label','Фото '+(i+1));dot.addEventListener('click',()=>showEditorial(i));editorialDots.appendChild(dot)});
