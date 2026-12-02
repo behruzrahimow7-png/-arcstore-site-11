@@ -113,6 +113,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 <a href="#catalogue" class="catalog-category" data-category="tees">Футболки<span>Футболки и лонгсливы</span></a>
 <a href="#catalogue" class="catalog-category" data-category="hoodies">Худи / зипхуди<span>Худи и zip hoodie</span></a>
 <a href="#catalogue" class="catalog-category" data-category="accessories">Аксессуары<span>Сумки, ремни и другое</span></a>
+<a href="#catalogue" class="catalog-category" data-category="underwear">Нижнее бельё<span>Бельё и базовые вещи</span></a>
 </div></div>
 <div class="drawer-panel" id="drawerBrands" hidden><button class="drawer-back" id="backContacts">← контакты</button><h3>Популярные бренды</h3><div class="drawer-links">
 <a href="https://www.enfantsrichesdeprimes.com/" class="embed-brand" data-title="ENFANTS RICHES DÉPRIMÉS">ENFANTS RICHES DÉPRIMÉS<span>Открыть внутри ARC STORE ↗</span></a>
@@ -246,7 +247,7 @@ document.getElementById('catalogClose').addEventListener('click',closeCatalog);
 catalogShade.addEventListener('click',closeCatalog);
 document.getElementById('drawerCatalogueLink').addEventListener('click',e=>{e.preventDefault();contactsPanel.hidden=true;brandsPanel.hidden=true;categoriesPanel.hidden=false});
 document.getElementById('backFromCategories').addEventListener('click',()=>{categoriesPanel.hidden=true;contactsPanel.hidden=false});
-const categoryNames={perfume:'Парфюмы',shoes:'Обувь / кроссовки',tees:'Футболки',hoodies:'Худи / зипхуди',accessories:'Аксессуары'};
+const categoryNames={perfume:'Парфюмы',shoes:'Обувь / кроссовки',tees:'Футболки',hoodies:'Худи / зипхуди',accessories:'Аксессуары',underwear:'Нижнее бельё'};
 document.querySelectorAll('.catalog-category').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();const category=link.dataset.category;document.querySelectorAll('#catalogue .product-card').forEach(card=>card.hidden=card.dataset.category!==category);let empty=document.getElementById('catalogEmpty');if(!empty){empty=document.createElement('p');empty.id='catalogEmpty';empty.className='catalog-empty';document.querySelector('#catalogue .product-grid').after(empty)}const hasItems=[...document.querySelectorAll('#catalogue .product-card')].some(card=>card.dataset.category===category);empty.hidden=hasItems;empty.textContent='В категории «'+categoryNames[category]+'» пока нет товаров. Скоро добавим.';closeMenu();document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});}));
 
 document.getElementById('drawerContactsLink').addEventListener('click',e=>{e.preventDefault();closeMenu();document.getElementById('contacts').scrollIntoView({behavior:'smooth'})});
