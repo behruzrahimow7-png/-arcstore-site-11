@@ -102,7 +102,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 
 <div class="snowfall" id="snowfall" aria-hidden="true"></div>
 <button class="catalog-float" id="catalogFloat" aria-label="Открыть каталог"><span class="catalog-float-dots">•••</span><span>КАТАЛОГ</span></button>
-<div class="catalog-panel-shade" id="catalogShade"></div><aside class="catalog-panel" id="catalogPanel" aria-hidden="true"><div class="catalog-panel-head"><span class="eyebrow">ARC STORE / CATALOGUE</span><button id="catalogClose" aria-label="Закрыть каталог">×</button></div><div class="catalog-panel-body"><div class="eyebrow">01 / АССОРТИМЕНТ</div><h2>Каталог</h2><p>Выбери товар, чтобы посмотреть фотографии и размеры.</p><span class="catalog-panel-note">ОДЕЖДА · АКСЕССУАРЫ · ПАРФЮМ</span><button class="product-card" id="openJumboProductPanel"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><div class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>1300 TMT · 36–48</span></div></button>
+<div class="catalog-panel-shade" id="catalogShade"></div><aside class="catalog-panel" id="catalogPanel" aria-hidden="true"><div class="catalog-panel-head"><span class="eyebrow">ARC STORE / CATALOGUE</span><button id="catalogClose" aria-label="Закрыть каталог">×</button></div><div class="catalog-panel-body"><div class="eyebrow">01 / АССОРТИМЕНТ</div><h2>Каталог</h2><p>Выбери товар, чтобы посмотреть фотографии и размеры.</p><span class="catalog-panel-note">ОДЕЖДА · АКСЕССУАРЫ · ПАРФЮМ</span><button class="product-card" id="openJumboProductPanel"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><div class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>1300 TMT · 36–48</span></div></button><button class="product-card" id="openAdidasProductPanel"><img src="https://www.tillys.com/dw/image/v2/BFBK_PRD/on/demandware.static/-/Sites-master-catalog/default/dw288a67bc/1000x1000/475/512/125/475512125.jpg?q=100&sh=1028&sw=800" alt="Adidas 3-Stripes Track Jacket"><div class="product-card-info"><strong>Adidas — 3-Stripes Track Jacket</strong><span>525 TMT · S–3XL</span></div></button>
 </div></aside>
 
 <header><div class="header-left"><button class="menu-toggle" id="menuOpen" aria-label="Открыть меню"><i></i><i></i><i></i></button><a class="brand" href="#">ARC STORE</a></div><span class="small">Туркменистан</span></header>
@@ -114,6 +114,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 <a href="#catalogue" class="catalog-category" data-category="hoodies">Худи / зипхуди<span>Худи и zip hoodie</span></a>
 <a href="#catalogue" class="catalog-category" data-category="accessories">Аксессуары<span>Сумки, ремни и другое</span></a>
 <a href="#catalogue" class="catalog-category" data-category="underwear">Нижнее бельё<span>Бельё и базовые вещи</span></a>
+<a href="#catalogue" class="catalog-category" data-category="tracktops">Олимпийки<span>Спортивные куртки</span></a>
 </div></div>
 <div class="drawer-panel" id="drawerBrands" hidden><button class="drawer-back" id="backContacts">← контакты</button><h3>Популярные бренды</h3><div class="drawer-links">
 <a href="https://www.enfantsrichesdeprimes.com/" class="embed-brand" data-title="ENFANTS RICHES DÉPRIMÉS">ENFANTS RICHES DÉPRIMÉS<span>Открыть внутри ARC STORE ↗</span></a>
@@ -173,12 +174,21 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
   </div>
  </div>
 </div>
+<div class="product-modal" id="adidasModal" aria-hidden="true">
+ <div class="product-modal-top"><span class="eyebrow">ARC STORE / PRODUCT 002</span><button class="product-modal-close" id="adidasModalClose" aria-label="Закрыть">×</button></div>
+ <div class="product-modal-layout">
+  <div class="product-gallery"><img class="product-main-image" src="https://www.tillys.com/dw/image/v2/BFBK_PRD/on/demandware.static/-/Sites-master-catalog/default/dw288a67bc/1000x1000/475/512/125/475512125.jpg?q=100&sh=1028&sw=800" alt="Adidas 3-Stripes Track Jacket"></div>
+  <div class="product-details"><div class="eyebrow">ADIDAS</div><h3>3-Stripes Track Jacket</h3><div class="product-price">━━ price: 525 TMT ━━</div>
+   <div class="size-title">ВЫБЕРИ РАЗМЕР</div><div class="size-grid" id="adidasSizes"></div>
+   <p class="size-help" id="adidasSizeHelp">Выбери размер от S до 3XL. Наличие уточняй у продавца.</p>
+   <a class="product-order" id="adidasOrder" href="https://t.me/ya1ex1" target="_blank" rel="noopener">УТОЧНИТЬ НАЛИЧИЕ ↗</a>
+  </div>
+ </div>
+</div>
+</div>
 
 
-
-
-
-<section class="section" id="catalogue"><div class="section-head"><div><div class="eyebrow">01 / ассортимент</div><h2>Каталог</h2></div><div class="small">Одежда · Аксессуары · Парфюм</div></div><div class="product-grid"><button class="product-card" id="openJumboProduct" data-category="shoes"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><div class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>В НАЛИЧИИ! · 1300 TMT · 36–48</span></div></button>
+<section class="section" id="catalogue"><div class="section-head"><div><div class="eyebrow">01 / ассортимент</div><h2>Каталог</h2></div><div class="small">Одежда · Аксессуары · Парфюм</div></div><div class="product-grid"><button class="product-card" id="openJumboProduct" data-category="shoes"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><div class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>В НАЛИЧИИ! · 1300 TMT · 36–48</span></div></button><button class="product-card" id="openAdidasProduct" data-category="tracktops"><img src="https://www.tillys.com/dw/image/v2/BFBK_PRD/on/demandware.static/-/Sites-master-catalog/default/dw288a67bc/1000x1000/475/512/125/475512125.jpg?q=100&sh=1028&sw=800" alt="Adidas 3-Stripes Track Jacket"><div class="product-card-info"><strong>Adidas — 3-Stripes Track Jacket</strong><span>В НАЛИЧИИ! · 525 TMT · S–3XL</span></div></button>
 </div></section>
 
 <section class="section" id="delivery"><div class="section-head"><div><div class="eyebrow">02 / доставка</div><h2>Доставка</h2></div><div class="small">Туркменистан</div></div><div class="delivery-grid"><div class="delivery-item"><b>КАРГО ВКЛЮЧЕНО</b><p>Все цены на сайте указаны с учётом карго. Дополнительная оплата за карго не требуется.</p></div><div class="delivery-item"><b>ДОСТАВКА ПО ТУРКМЕНИСТАНУ</b><p>Условия и стоимость доставки в ваш велаят уточняйте у продавца перед заказом.</p></div><div class="delivery-item"><b>КАК ЗАКАЗАТЬ</b><p>Напишите продавцу в Telegram, укажите товар и нужный размер. Подтвердим наличие и детали заказа.</p></div><div class="delivery-item"><b>ВОПРОСЫ ПО ЗАКАЗУ</b><p>По доставке, срокам и наличию: <a href="https://t.me/ya1ex1" target="_blank" rel="noopener">@ya1ex1 ↗</a></p></div></div></section>
@@ -222,6 +232,14 @@ function openJumbo(){productModal.classList.add('open');productModal.setAttribut
 function closeJumbo(){productModal.classList.remove('open');productModal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
 document.getElementById('openJumboProduct').addEventListener('click',openJumbo);
 document.getElementById('openJumboProductPanel').addEventListener('click',openJumbo);
+const adidasModal=document.getElementById('adidasModal'),adidasSizeGrid=document.getElementById('adidasSizes');
+function openAdidas(){adidasModal.classList.add('open');adidasModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeAdidas(){adidasModal.classList.remove('open');adidasModal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+['S','M','L','XL','2XL','3XL'].forEach(size=>{const b=document.createElement('button');b.className='size-option';b.textContent=size;b.addEventListener('click',()=>{[...adidasSizeGrid.children].forEach(x=>x.classList.toggle('active',x===b));document.getElementById('adidasSizeHelp').textContent='Выбран размер '+size+'. Наличие уточняется у продавца.';document.getElementById('adidasOrder').href='https://t.me/ya1ex1?text='+encodeURIComponent('Здравствуйте! Интересует Adidas 3-Stripes Track Jacket, размер '+size+', цена 525 TMT.');});adidasSizeGrid.appendChild(b)});
+document.getElementById('openAdidasProduct').addEventListener('click',openAdidas);
+document.getElementById('openAdidasProductPanel').addEventListener('click',openAdidas);
+document.getElementById('adidasModalClose').addEventListener('click',closeAdidas);
+
 document.getElementById('productModalClose').addEventListener('click',closeJumbo);
 document.querySelectorAll('.product-thumb').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('productMainImage').src=btn.dataset.src;document.querySelectorAll('.product-thumb').forEach(x=>x.classList.toggle('active',x===btn))}));
 const snowLayer=document.getElementById('snowfall');
@@ -248,7 +266,7 @@ document.getElementById('catalogClose').addEventListener('click',closeCatalog);
 catalogShade.addEventListener('click',closeCatalog);
 document.getElementById('drawerCatalogueLink').addEventListener('click',e=>{e.preventDefault();contactsPanel.hidden=true;brandsPanel.hidden=true;categoriesPanel.hidden=false});
 document.getElementById('backFromCategories').addEventListener('click',()=>{categoriesPanel.hidden=true;contactsPanel.hidden=false});
-const categoryNames={perfume:'Парфюмы',shoes:'Обувь / кроссовки',tees:'Футболки',hoodies:'Худи / зипхуди',accessories:'Аксессуары',underwear:'Нижнее бельё'};
+const categoryNames={perfume:'Парфюмы',shoes:'Обувь / кроссовки',tees:'Футболки',hoodies:'Худи / зипхуди',accessories:'Аксессуары',underwear:'Нижнее бельё',tracktops:'Олимпийки'};
 document.querySelectorAll('.catalog-category').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();const category=link.dataset.category;document.querySelectorAll('#catalogue .product-card').forEach(card=>card.hidden=card.dataset.category!==category);let empty=document.getElementById('catalogEmpty');if(!empty){empty=document.createElement('p');empty.id='catalogEmpty';empty.className='catalog-empty';document.querySelector('#catalogue .product-grid').after(empty)}const hasItems=[...document.querySelectorAll('#catalogue .product-card')].some(card=>card.dataset.category===category);empty.hidden=hasItems;empty.textContent='В категории «'+categoryNames[category]+'» пока нет товаров. Скоро добавим.';closeMenu();document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});}));
 
 document.getElementById('drawerContactsLink').addEventListener('click',e=>{e.preventDefault();closeMenu();document.getElementById('contacts').scrollIntoView({behavior:'smooth'})});
@@ -267,7 +285,7 @@ function openBrandSite(url,title){closeMenu();erdFrame.src=url;embedLabel.textCo
 function closeErd(){erdView.classList.remove('open');erdView.setAttribute('aria-hidden','true');erdFrame.src='';document.body.style.overflow=''}
 document.querySelectorAll('.embed-brand').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();openBrandSite(link.href,link.dataset.title)}));
 document.getElementById('erdHome').addEventListener('click',closeErd);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeCatalog();closeJumbo()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeCatalog();closeJumbo();closeAdidas()}});
 
 const editorialSlides=[...document.querySelectorAll('.editorial-slide')],editorialDots=document.getElementById('editorialDots'),editorialCounter=document.getElementById('editorialCounter');let editorialIndex=0;
 editorialSlides.forEach((slide,i)=>{if(i===1)slide.classList.add('next');if(i===editorialSlides.length-1)slide.classList.add('prev');const dot=document.createElement('button');dot.className='editorial-dot'+(i===0?' active':'');dot.setAttribute('aria-label','Фото '+(i+1));dot.addEventListener('click',()=>showEditorial(i));editorialDots.appendChild(dot)});
