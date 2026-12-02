@@ -79,16 +79,34 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 @media(prefers-reduced-motion:reduce){.snowflake{animation:none;display:none}}
 
 
+
+/* ARC STORE intro loading screen */
+#arcLoader{position:fixed;inset:0;z-index:200;background:#050505;display:grid;place-items:center;transition:opacity .8s ease,visibility .8s ease}
+#arcLoader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-inner{width:min(420px,78vw);text-align:center}
+.loader-mark{font-size:clamp(38px,9vw,66px);font-weight:700;letter-spacing:.16em;line-height:1}
+.loader-meta{display:flex;justify-content:space-between;margin-top:22px;color:#8d8981;font-size:9px;letter-spacing:.17em}
+.loader-track{height:1px;background:#333;margin-top:18px;overflow:hidden}
+.loader-progress{height:100%;width:35%;background:#e9e7e2;animation:loader-run 1.45s cubic-bezier(.7,0,.2,1) forwards}
+.loader-status{margin-top:13px;color:#aaa;font-size:9px;letter-spacing:.22em;text-align:left}
+@keyframes loader-run{from{width:0}to{width:100%}}
+.delivery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.delivery-item{background:#050505;padding:28px;min-height:145px}
+.delivery-item b{display:block;font-size:15px;font-weight:500;letter-spacing:.04em;margin-bottom:12px}
+.delivery-item p{margin:0;color:#aaa;font-size:12px;line-height:1.8}
+@media(max-width:650px){.delivery-grid{grid-template-columns:1fr}.delivery-item{min-height:unset;padding:23px}}
 </style>
 </head>
 <body>
+<div id="arcLoader" aria-label="Загрузка ARC STORE"><div class="loader-inner"><div class="eyebrow">ARCHIVE / UNDERGROUND</div><div class="loader-mark">ARC STORE</div><div class="loader-meta"><span>ASHGABAT · TM</span><span>EST. 2026</span></div><div class="loader-track"><div class="loader-progress"></div></div><div class="loader-status">LOADING ARCHIVE...</div></div></div>
+
 <div class="snowfall" id="snowfall" aria-hidden="true"></div>
 <button class="catalog-float" id="catalogFloat" aria-label="Открыть каталог"><span class="catalog-float-dots">•••</span><span>КАТАЛОГ</span></button>
 <div class="catalog-panel-shade" id="catalogShade"></div><aside class="catalog-panel" id="catalogPanel" aria-hidden="true"><div class="catalog-panel-head"><span class="eyebrow">ARC STORE / CATALOGUE</span><button id="catalogClose" aria-label="Закрыть каталог">×</button></div><div class="catalog-panel-body"><div class="eyebrow">01 / АССОРТИМЕНТ</div><h2>Каталог</h2><p>Выбери товар, чтобы посмотреть фотографии и размеры.</p><span class="catalog-panel-note">ОДЕЖДА · АКСЕССУАРЫ · ПАРФЮМ</span><button class="product-card" id="openJumboProductPanel"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><div class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>1300 TMT · 36–48</span></div></button>
 </div></aside>
 
 <header><div class="header-left"><button class="menu-toggle" id="menuOpen" aria-label="Открыть меню"><i></i><i></i><i></i></button><a class="brand" href="#">ARC STORE</a></div><span class="small">Туркменистан</span></header>
-<div class="drawer-shade" id="drawerShade"></div><aside class="drawer" id="drawer" aria-hidden="true"><div class="drawer-top"><span class="drawer-title">ARC STORE / MENU</span><button class="drawer-close" id="menuClose" aria-label="Закрыть меню">×</button></div><div class="drawer-panel" id="drawerContacts"><h3>Меню</h3><div class="drawer-links"><a href="#catalogue" id="drawerCatalogueLink">Каталог<span>Выбрать категорию</span></a><a href="#contacts" id="drawerContactsLink">Контакты<span>Связаться с ARC STORE</span></a></div><button class="drawer-action" id="showBrands">популярные бренды →</button></div>
+<div class="drawer-shade" id="drawerShade"></div><aside class="drawer" id="drawer" aria-hidden="true"><div class="drawer-top"><span class="drawer-title">ARC STORE / MENU</span><button class="drawer-close" id="menuClose" aria-label="Закрыть меню">×</button></div><div class="drawer-panel" id="drawerContacts"><h3>Меню</h3><div class="drawer-links"><a href="#catalogue" id="drawerCatalogueLink">Каталог<span>Выбрать категорию</span></a><a href="#delivery" id="drawerDeliveryLink">Доставка<span>Карго и доставка по Туркменистану</span></a><a href="#contacts" id="drawerContactsLink">Контакты<span>Связаться с ARC STORE</span></a></div><button class="drawer-action" id="showBrands">популярные бренды →</button></div>
 <div class="drawer-panel" id="drawerCategories" hidden><button class="drawer-back" id="backFromCategories">← назад</button><h3>Каталог</h3><div class="drawer-links">
 <a href="#catalogue" class="catalog-category" data-category="perfume">Парфюмы<span>Ароматы и парфюмерия</span></a>
 <a href="#catalogue" class="catalog-category" data-category="shoes">Обувь / кроссовки<span>Кроссовки и обувь</span></a>
@@ -162,6 +180,7 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 <section class="section" id="catalogue"><div class="section-head"><div><div class="eyebrow">01 / ассортимент</div><h2>Каталог</h2></div><div class="small">Одежда · Аксессуары · Парфюм</div></div><div class="product-grid"><button class="product-card" id="openJumboProduct" data-category="shoes"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><div class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>В НАЛИЧИИ! · 1300 TMT · 36–48</span></div></button>
 </div></section>
 
+<section class="section" id="delivery"><div class="section-head"><div><div class="eyebrow">02 / доставка</div><h2>Доставка</h2></div><div class="small">Туркменистан</div></div><div class="delivery-grid"><div class="delivery-item"><b>КАРГО ВКЛЮЧЕНО</b><p>Все цены на сайте указаны с учётом карго. Дополнительная оплата за карго не требуется.</p></div><div class="delivery-item"><b>ДОСТАВКА ПО ВЕЛАЯТАМ</b><p>Доставка до велаята — бесплатно. Условия и ориентировочные сроки уточняйте перед заказом.</p></div><div class="delivery-item"><b>КАК ЗАКАЗАТЬ</b><p>Напишите продавцу в Telegram, укажите товар и нужный размер. Подтвердим наличие и детали заказа.</p></div><div class="delivery-item"><b>ВОПРОСЫ ПО ЗАКАЗУ</b><p>По доставке, срокам и наличию: <a href="https://t.me/ya1ex1" target="_blank" rel="noopener">@ya1ex1 ↗</a></p></div></div></section>
 <section class="section" id="contacts"><div class="section-head"><div><div class="eyebrow">02 / связь</div><h2>Контакты</h2></div><div class="small">По вопросам наличия и покупки</div></div><div class="contact-grid">
 <div class="contact"><span>Продавец / Telegram</span><strong><a href="https://t.me/ya1ex1" target="_blank" rel="noopener">@ya1ex1 ↗</a></strong></div>
 <div class="contact"><span>Telegram-канал</span><strong><a href="https://t.me/arcstoretm" target="_blank" rel="noopener">@arcstoretm ↗</a></strong></div>
@@ -190,6 +209,9 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 
 <div class="erd-view" id="erdView" aria-hidden="true"><div class="erd-toolbar"><button class="erd-home" id="erdHome" aria-label="Вернуться на главную">⌂ <span>ДОМОЙ</span></button><span class="erd-label" id="embedLabel">BRAND / OFFICIAL SITE</span></div><div class="erd-fallback">Если сайт запрещает открытие внутри окна, <a id="embedFallback" href="https://www.enfantsrichesdeprimes.com/" target="_blank" rel="noopener">открой отдельно ↗</a></div><iframe class="erd-frame" id="erdFrame" title="Официальный сайт бренда" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><footer><span>ARC STORE © 2026</span><span class="opening-date">OPENED · AUGUST 28, 2026</span><span>ARCHIVE / UNDERGROUND</span></footer>
 <script>
+const arcLoader=document.getElementById('arcLoader');window.addEventListener('load',()=>setTimeout(()=>arcLoader&&arcLoader.classList.add('done'),1650));setTimeout(()=>arcLoader&&arcLoader.classList.add('done'),4200);
+const drawerDeliveryLink=document.getElementById('drawerDeliveryLink');if(drawerDeliveryLink)drawerDeliveryLink.addEventListener('click',e=>{e.preventDefault();closeMenu();document.getElementById('delivery').scrollIntoView({behavior:'smooth'})});
+
 const productModal=document.getElementById('productModal');
 const sizeGrid=document.getElementById('productSizes');
 let selectedShoeSize=null;
