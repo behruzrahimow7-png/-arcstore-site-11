@@ -309,6 +309,8 @@ document.getElementById('adidasModalClose').addEventListener('click',closeAdidas
 document.getElementById('productModalClose').addEventListener('click',closeJumbo);
 document.querySelectorAll('.product-thumb').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('productMainImage').src=btn.dataset.src;document.querySelectorAll('.product-thumb').forEach(x=>x.classList.toggle('active',x===btn))}));
 const snowLayer=document.getElementById('snowfall');
+const snowEndsAt=new Date('2027-01-02T00:00:00+05:00');
+if(Date.now()<snowEndsAt.getTime()){
 const snowCount=window.matchMedia('(max-width: 650px)').matches?34:58;
 for(let i=0;i<snowCount;i++){
  const flake=document.createElement('span');
@@ -320,6 +322,9 @@ for(let i=0;i<snowCount;i++){
  flake.style.setProperty('--delay',(-Math.random()*24)+'s');
  flake.style.setProperty('--drift',((Math.random()-.5)*150)+'px');
  snowLayer.appendChild(flake);
+}
+}else{
+ snowLayer.remove();
 }
 
 
