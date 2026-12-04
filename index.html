@@ -129,6 +129,23 @@ body.locked{overflow:hidden}
  .product-layout{grid-template-columns:1fr}.product-layout img{max-height:48vh}
  footer{padding:24px 5vw}
 }
+
+/* Lain x Tokyo Ghoul hidden archive */
+.secret-trigger{border:0;background:none;color:#777;font:inherit;font-size:9px;letter-spacing:.18em;cursor:pointer;padding:12px 0;text-align:right}
+.secret-trigger:hover{color:#eee}
+.secret-screen{position:fixed;inset:0;z-index:300;background:#030303f5;color:#ddd;display:none;align-items:center;justify-content:center;padding:26px;overflow:hidden}
+.secret-screen.open{display:flex}
+.secret-screen:before{content:"";position:absolute;inset:-50%;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 4px);animation:signal 9s linear infinite}
+.secret-inner{position:relative;width:min(680px,100%);border:1px solid #333;padding:clamp(24px,6vw,54px);background:#050505eF;box-shadow:0 0 70px #6b001c22}
+.secret-kicker{font-size:9px;letter-spacing:.24em;color:#888}
+.secret-title{font-size:clamp(30px,8vw,68px);letter-spacing:.06em;margin:28px 0 12px;line-height:1}
+.secret-title span{color:#8d1029}
+.secret-copy{font-size:11px;line-height:2;color:#aaa;max-width:440px}
+.secret-code{margin-top:34px;padding-top:16px;border-top:1px solid #333;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#777;font-size:9px;letter-spacing:.15em}
+.secret-close{position:absolute;right:16px;top:12px;background:none;border:0;color:#aaa;font-size:25px;cursor:pointer}
+.secret-flash{animation:flash .18s steps(2,end) 2}
+@keyframes signal{to{transform:translateY(24px)}}
+@keyframes flash{50%{opacity:.45;transform:translateX(2px)}}
 </style>
 </head>
 <body>
@@ -179,9 +196,9 @@ body.locked{overflow:hidden}
  </section>
 </main>
 
-<footer><span>ARC STORE / ASHGABAT, TM</span><span>OPENED 28 AUGUST 2026</span></footer>
+<footer><span>ARC STORE / ASHGABAT, TM</span><span>OPENED 28 AUGUST 2026</span><button class="secret-trigger" id="secretOpen" type="button">SIGNAL LOST? [ 00 ]</button></footer>
 
-<button class="catalog-float" id="catalogFloat" type="button">••• &nbsp; КАТАЛОГ</button>
+<div class="secret-screen" id="secretScreen" aria-hidden="true"><div class="secret-inner" id="secretInner"><button class="secret-close" id="secretClose" type="button" aria-label="Close">×</button><div class="secret-kicker">ARC STORE // PRIVATE ARCHIVE // 00:00</div><div class="secret-title">WELCOME TO <span>THE WIRED</span></div><p class="secret-copy">NO MATTER WHERE YOU GO, EVERYONE IS CONNECTED.<br><br>THE SIGNAL IS NOT LOST. IT IS ONLY WAITING.<br><br><span style="color:#8d1029">ONE EYED</span> — THE WORLD IS NOT ALWAYS WHAT IT SEEMS.</p><div class="secret-code"><span>深層記録 / DEEP ARCHIVE</span><span>ACCESS: RESTRICTED</span><span>01 // 13</span></div></div></div>\n\n<button class="catalog-float" id="catalogFloat" type="button">••• &nbsp; КАТАЛОГ</button>
 
 <div class="overlay" id="menuOverlay" aria-hidden="true">
  <aside class="drawer" role="dialog" aria-modal="true" aria-label="Меню">
@@ -256,6 +273,10 @@ body.locked{overflow:hidden}
  function open(el){if(!el)return;el.classList.add('open');el.setAttribute('aria-hidden','false');document.body.classList.add('locked')}
  function close(el){if(!el)return;el.classList.remove('open');el.setAttribute('aria-hidden','true');if(!document.querySelector('.overlay.open,.modal-overlay.open'))document.body.classList.remove('locked')}
  function openCatalog(){close(menu);open(catalog);setTimeout(()=>{$('catalogSearch').focus({preventScroll:true})},80)}
+ const secret=$('secretScreen');
+ $('secretOpen').addEventListener('click',()=>{open(secret);$('secretInner').classList.add('secret-flash');setTimeout(()=>$('secretInner').classList.remove('secret-flash'),500)});
+ $('secretClose').addEventListener('click',()=>close(secret));
+ secret.addEventListener('click',e=>{if(e.target===secret)close(secret)});
  $('menuOpen').addEventListener('click',()=>open(menu));
  $('menuClose').addEventListener('click',()=>close(menu));
  menu.addEventListener('click',e=>{if(e.target===menu)close(menu)});
