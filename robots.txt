@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arcstore-site-11.pages.dev/sitemap.xml
