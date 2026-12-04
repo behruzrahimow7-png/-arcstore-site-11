@@ -57,8 +57,12 @@ footer{padding:28px 8vw;color:#777;font-size:10px;letter-spacing:.14em;display:f
 .fashion-editorial{padding:35px 8vw 65px;border-bottom:1px solid var(--line)}
 .editorial-head{display:flex;justify-content:space-between;margin-bottom:15px}
 .editorial-slider{height:min(70vw,620px);min-height:340px;position:relative;overflow:hidden;background:#111}
-.editorial-slide{position:absolute;inset:0;opacity:0;transition:opacity .35s}
-.editorial-slide.active{opacity:1}
+.editorial-slide{position:absolute;inset:0;opacity:0;transform:translateX(100%);transition:transform .55s cubic-bezier(.22,.75,.2,1),opacity .55s ease;will-change:transform,opacity}
+.editorial-slide.active{opacity:1;transform:translateX(0)}
+.editorial-slide.from-left{transform:translateX(-100%);opacity:0}
+.editorial-slide.from-right{transform:translateX(100%);opacity:0}
+.editorial-slide.exit-left{transform:translateX(-100%);opacity:0}
+.editorial-slide.exit-right{transform:translateX(100%);opacity:0}
 .editorial-slide img{width:100%;height:100%;object-fit:cover}
 .editorial-caption{position:absolute;left:18px;bottom:18px;font-size:10px;letter-spacing:.16em;text-shadow:0 1px 8px #000}
 .editorial-controls{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
@@ -333,9 +337,14 @@ body.locked{overflow:hidden}
  if(sb){sb.auth.onAuthStateChange(()=>{refreshAccount()});}
  let slide=0;const slides=[...document.querySelectorAll('.editorial-slide')],dots=$('editorialDots');
  slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='editorial-dot'+(i===0?' active':'');b.setAttribute('aria-label','Фото '+(i+1));b.addEventListener('click',()=>showSlide(i));dots.appendChild(b)});
- function showSlide(i){slide=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle('active',n===slide));[...dots.children].forEach((d,n)=>d.classList.toggle('active',n===slide));$('editorialCounter').textContent=String(slide+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')}
+ function showSlide(i){const next=(i+slides.length)%slides.length;if(next===slide)return;const direction=next>slide?1:-1,old=slides[slide],incoming=slides[next];slides.forEach(s=>s.classList.remove('from-left','from-right','exit-left','exit-right'));incoming.classList.add(direction>0?'from-right':'from-left');incoming.offsetWidth;old.classList.remove('active');old.classList.add(direction>0?'exit-left':'exit-right');incoming.classList.remove('from-left','from-right');incoming.classList.add('active');slide=next;[...dots.children].forEach((d,n)=>d.classList.toggle('active',n===slide));$('editorialCounter').textContent=String(slide+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');setTimeout(()=>old.classList.remove('exit-left','exit-right'),600)}
  $('editorialPrev').addEventListener('click',()=>showSlide(slide-1));$('editorialNext').addEventListener('click',()=>showSlide(slide+1));
- let timer=setInterval(()=>showSlide(slide+1),4000);$('editorialSlider').addEventListener('touchstart',()=>clearInterval(timer),{passive:true});
+ const slider=$('editorialSlider');let timer=setInterval(()=>showSlide(slide+1),4000),touchStartX=0,touchStartY=0;
+ slider.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].clientX;touchStartY=e.changedTouches[0].clientY},{passive:true});
+ slider.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){showSlide(slide+(dx<0?1:-1));clearInterval(timer);timer=setInterval(()=>showSlide(slide+1),4000)}},{passive:true});
+ slider.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;touchStartX=e.clientX;touchStartY=e.clientY});
+ slider.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;const dx=e.clientX-touchStartX,dy=e.clientY-touchStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){showSlide(slide+(dx<0?1:-1));clearInterval(timer);timer=setInterval(()=>showSlide(slide+1),4000)}});
+
  const finishBoot=()=>{const loader=$('arcLoader');if(loader&&!loader.classList.contains('done')){loader.classList.add('done');setTimeout(()=>loader.remove(),600)}};
  window.addEventListener('load',()=>setTimeout(finishBoot,1100),{once:true});
  setTimeout(finishBoot,2200);
