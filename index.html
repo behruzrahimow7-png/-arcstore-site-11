@@ -161,6 +161,18 @@ body.catalog-open{overflow:hidden}.catalog-panel-body .product-card[hidden]{disp
 .review-switch button{flex:1}
 @media(max-width:650px){.account-open{padding:9px;font-size:9px}.review-box{padding:17px}}
 </style>
+<style>
+/* FINAL catalogue layout: true full-screen overlay */
+#catalogFloat{position:fixed!important;right:16px!important;bottom:18px!important;z-index:2147483000!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+#catalogShade{position:fixed!important;inset:0!important;z-index:2147483001!important;display:block!important;pointer-events:none!important;visibility:hidden!important;opacity:0!important}
+#catalogShade.open{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#catalogPanel{position:fixed!important;inset:0!important;z-index:2147483002!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;overflow-y:auto!important;display:block!important;visibility:hidden!important;pointer-events:none!important;transform:translate3d(0,105%,0)!important;background:#050505!important}
+#catalogPanel.open{visibility:visible!important;pointer-events:auto!important;transform:translate3d(0,0,0)!important}
+#catalogPanel .catalog-panel-head{position:sticky!important;top:0!important;z-index:2!important;height:64px!important;padding:0 5vw!important;background:#050505!important}
+#catalogPanel .catalog-panel-body{width:100%!important;max-width:1100px!important;min-height:calc(100dvh - 64px)!important;height:auto!important;margin:0 auto!important;padding:30px 5vw 100px!important;overflow:visible!important}
+#catalogPanel .catalog-results-grid{width:100%!important}
+body.catalog-open{overflow:hidden!important}
+</style>
 </head>
 <body>
 <div id="arcLoader" aria-label="Загрузка ARC STORE"><div class="loader-inner"><div class="eyebrow">ARCHIVE / UNDERGROUND</div><div class="loader-mark">ARC STORE</div><div class="loader-meta"><span>ASHGABAT · TM</span><span>EST. 2026</span></div><div class="loader-track"><div class="loader-progress"></div></div><div class="loader-status">LOADING ARCHIVE...</div></div></div>
@@ -474,6 +486,23 @@ document.querySelectorAll('.review-chip').forEach(b=>b.addEventListener('click',
  trigger.addEventListener('click',show);
  close.addEventListener('click',hide);
  shade.addEventListener('click',hide);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+})();
+
+
+/* Robust delegated catalogue trigger, including iOS touch */
+(function(){
+ const trigger=document.getElementById('catalogFloat');
+ const panel=document.getElementById('catalogPanel');
+ const shade=document.getElementById('catalogShade');
+ const close=document.getElementById('catalogClose');
+ if(!trigger||!panel||!shade||!close)return;
+ function show(e){if(e){e.preventDefault();e.stopPropagation()}panel.classList.add('open');shade.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.classList.add('catalog-open');}
+ function hide(e){if(e){e.preventDefault();e.stopPropagation()}panel.classList.remove('open');shade.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.classList.remove('catalog-open');}
+ trigger.addEventListener('click',show,true);
+ trigger.addEventListener('touchend',function(e){show(e)}, {capture:true,passive:false});
+ close.addEventListener('click',hide,true);
+ shade.addEventListener('click',hide,true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 })();
 
