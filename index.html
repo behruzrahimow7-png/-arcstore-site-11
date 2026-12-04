@@ -147,7 +147,7 @@ body.locked{overflow:hidden}
 @keyframes signal{to{transform:translateY(24px)}}
 @keyframes flash{50%{opacity:.45;transform:translateX(2px)}}
 
-/* Lain-inspired wired boot screen */
+/* Archive index boot screen */
 #arcLoader{position:fixed;inset:0;z-index:9999;background:#030405;color:#c9d0d2;display:grid;place-items:center;overflow:hidden;opacity:1;visibility:visible;transition:opacity .7s ease,visibility .7s ease}
 #arcLoader:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,#b8d7df0a 4px),radial-gradient(ellipse at center,#14202744 0,transparent 65%);animation:wireFlicker 4s steps(2,end) infinite}
 #arcLoader:after{content:"";position:absolute;left:0;right:0;top:-20%;height:18%;pointer-events:none;background:linear-gradient(transparent,#8ac4d018,transparent);animation:wireSweep 2.8s linear infinite}
@@ -169,7 +169,7 @@ body.locked{overflow:hidden}
 </style>
 </head>
 <body>
-<div id="arcLoader" aria-label="Подключение ARC STORE"><div class="boot-inner"><div class="boot-topline"><span>ПРОТОКОЛ / 00:01</span><span class="boot-red">СИГНАЛ НЕСТАБИЛЕН</span></div><div class="boot-logo">ARC</div><div class="boot-caption">ТЫ ВСЁ ЕЩЁ ПОДКЛЮЧЁН.</div><div class="boot-sub">ЗАГРУЗКА АРХИВА В СЕТЬ...</div><div class="boot-track"><div class="boot-progress"></div></div><div class="boot-index"><span>ARC STORE / WIRED</span><span>接続中</span></div></div></div>
+<div id="arcLoader" aria-label="Загрузка архива ARC STORE"><div class="boot-inner"><div class="boot-topline"><span>ARC STORE</span><span>АРХИВ / 001</span></div><div class="boot-logo">ARC</div><div class="boot-caption">ЧАСТНЫЙ АРХИВ</div><div class="boot-sub">ИНДЕКСАЦИЯ КОЛЛЕКЦИИ</div><div class="boot-track"><div class="boot-progress"></div></div><div class="boot-index"><span>ASHGABAT</span><span>ДОСТУП ОТКРЫТ</span></div></div></div>
 
 <header>
  <div class="header-left">
