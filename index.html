@@ -268,6 +268,18 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 </section>
 
 <div class="erd-view" id="erdView" aria-hidden="true"><div class="erd-toolbar"><button class="erd-home" id="erdHome" aria-label="Вернуться на главную">⌂ <span>ДОМОЙ</span></button><span class="erd-label" id="embedLabel">BRAND / OFFICIAL SITE</span></div><div class="erd-fallback">Если сайт запрещает открытие внутри окна, <a id="embedFallback" href="https://www.enfantsrichesdeprimes.com/" target="_blank" rel="noopener">открой отдельно ↗</a></div><iframe class="erd-frame" id="erdFrame" title="Официальный сайт бренда" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+
+<div class="review-overlay" id="welcomeSignup" aria-hidden="true" style="z-index:95">
+ <div class="review-box" style="position:relative">
+  <button type="button" id="welcomeClose" aria-label="Закрыть" style="position:absolute;right:16px;top:10px;background:none;border:0;color:#eee;font-size:28px;cursor:pointer">×</button>
+  <div class="eyebrow">ARC STORE / WELCOME</div>
+  <h3 style="margin-top:18px">Добро пожаловать</h3>
+  <p class="review-muted">Создай аккаунт ARC STORE, чтобы оставлять отзывы и пользоваться возможностями магазина.</p>
+  <button type="button" class="review-action" id="welcomeSignupButton">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+  <button type="button" class="review-action review-secondary" id="welcomeLoginButton">УЖЕ ЕСТЬ АККАУНТ</button>
+ </div>
+</div>
+
 <div class="review-overlay" id="accountOverlay" aria-hidden="true"><div class="review-box">
  <div class="review-head"><span class="eyebrow">ARC STORE / ACCOUNT</span><button type="button" data-close-overlay="accountOverlay">×</button></div>
  <div id="accountLoggedOut">
@@ -398,6 +410,16 @@ async function refreshAccount(){const {data:{user}}=await sb.auth.getUser();cons
 document.getElementById('authForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('authMessage'),email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;msg.textContent='Подожди...';let result;if(authMode==='signup'){const username=document.getElementById('authUsername').value.trim().replace(/^@/,'');if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(username)){msg.textContent='Ник: 3–24 символа, латиница, цифры, точка, _ или -.';return}result=await sb.auth.signUp({email,password,options:{data:{username:username}}});}else result=await sb.auth.signInWithPassword({email,password});if(result.error){msg.textContent=result.error.message;return}if(authMode==='signup'&&!result.data.session){msg.textContent='Аккаунт создан. Проверь почту и подтверди email, затем войди.';return}msg.textContent='Готово.';await refreshAccount();});
 document.getElementById('logoutButton').addEventListener('click',async()=>{await sb.auth.signOut();await refreshAccount()});
 sb.auth.onAuthStateChange(()=>{refreshAccount()});
+
+/* First-visit welcome prompt. Closing it never blocks the catalogue. */
+const welcomeSignup=document.getElementById('welcomeSignup');
+function closeWelcome(){hideOverlay(welcomeSignup);try{localStorage.setItem('arcWelcomeDismissed','1')}catch(e){}}
+document.getElementById('welcomeClose').addEventListener('click',closeWelcome);
+welcomeSignup.addEventListener('click',e=>{if(e.target===welcomeSignup)closeWelcome()});
+document.getElementById('welcomeSignupButton').addEventListener('click',()=>{closeWelcome();setAuthMode('signup');showOverlay(accountOverlay)});
+document.getElementById('welcomeLoginButton').addEventListener('click',()=>{closeWelcome();setAuthMode('login');showOverlay(accountOverlay)});
+(async()=>{let dismissed=false;try{dismissed=localStorage.getItem('arcWelcomeDismissed')==='1'}catch(e){}if(!dismissed){const {data:{user}}=await sb.auth.getUser();if(!user)showOverlay(welcomeSignup)}})();
+
 function productTitle(id){return id==='rick-owens-jumbo-laced'?'Rick Owens — Jumbo Laced Sneakers':'Adidas — 3-Stripes Track Jacket'}
 async function openReviews(productId){activeReviewProduct=productId;activeRating=5;document.getElementById('reviewsTitle').textContent=productTitle(productId);document.getElementById('reviewBody').value='';paintStars();showOverlay(reviewsOverlay);await loadReviews();const {data:{user}}=await sb.auth.getUser();document.getElementById('reviewMessage').textContent=user?'Твой отзыв будет опубликован после отправки.':'Чтобы оставить отзыв, войди или зарегистрируйся.'}
 async function loadReviews(){const list=document.getElementById('reviewsList'),summary=document.getElementById('reviewsSummary'),toggle=document.getElementById('toggleMoreReviews');list.innerHTML='';summary.textContent='Загрузка...';toggle.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.innerHTML='ПОКАЗАТЬ ВСЕ <span aria-hidden="true">⌄</span>';const {data:reviews,error}=await sb.from('reviews').select('id,user_id,rating,body,created_at').eq('product_id',activeReviewProduct).order('created_at',{ascending:false});if(error){summary.textContent='Не удалось загрузить отзывы: '+error.message;return}if(!reviews.length){summary.textContent='Пока нет отзывов. Будь первым.';return}const ids=[...new Set(reviews.map(r=>r.user_id))];const {data:profiles}=await sb.from('profiles').select('id,username').in('id',ids);const names=Object.fromEntries((profiles||[]).map(p=>[p.id,p.username]));const avg=reviews.reduce((n,r)=>n+r.rating,0)/reviews.length;summary.textContent='★ '+avg.toFixed(1)+' / 5 · '+reviews.length+' отзыв(ов)';reviews.forEach((r,index)=>{const item=document.createElement('div');item.className='review-item';if(index>0)item.hidden=true;const name=document.createElement('strong');name.textContent=names[r.user_id]||'Покупатель';const stars=document.createElement('div');stars.className='review-muted';stars.textContent='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);const body=document.createElement('p');body.textContent=r.body;const date=document.createElement('div');date.className='review-muted';date.textContent=new Date(r.created_at).toLocaleDateString('ru-RU');item.append(name,stars,body,date);list.appendChild(item)});if(reviews.length>1)toggle.hidden=false}
