@@ -122,6 +122,9 @@ body::after{content:"";position:fixed;left:0;right:0;top:-25%;height:12%;z-index
 .catalog-results-label{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}.catalog-results-label #catalogResultCount{font-size:10px;color:#999}.catalog-panel-body .product-grid{max-width:1100px}.catalog-panel-body .product-card{max-width:none}.catalog-no-results{padding:30px 0;color:#999;font-size:13px}
 body.catalog-open{overflow:hidden}.catalog-panel-body .product-card[hidden]{display:none!important}
 @media(max-width:650px){.catalog-panel-body{padding:22px 5vw 100px}.catalog-panel-head{padding:0 5vw}.catalog-categories button{font-size:9px;padding:10px 11px}}
+
+/* Reviews disabled per store owner request */
+.review-chip,#reviewsOverlay{display:none!important}
 </style>
 <style>
 /* Accounts and product reviews */
@@ -245,11 +248,11 @@ body.catalog-open{overflow:hidden}.catalog-panel-body .product-card[hidden]{disp
 
 
 <section class="section" id="catalogue" hidden><div class="section-head"><div><div class="eyebrow">01 / ассортимент</div><h2>Каталог</h2></div><div class="small">Одежда · Аксессуары · Парфюм</div></div><div class="product-grid"><button class="product-card" id="openJumboProduct" data-category="shoes"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><div class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>В НАЛИЧИИ! · 1300 TMT · 36–48</span></div><span class="review-chip" data-review-product="rick-owens-jumbo-laced">ОТЗЫВЫ</span></button><button class="product-card" id="openAdidasProduct" data-category="tracktops"><img src="https://assets.adidas.com/images/h_2000%2Cf_auto%2Cq_auto%2Cfl_lossy%2Cc_fill%2Cg_auto/8d7b43159e2643c08d3fad250061730c_9366/Essentials_Warm-Up_3-Stripes_Track_Jacket_Black_H46099_01_laydown.jpg" alt="Adidas 3-Stripes Track Jacket"><div class="product-card-info"><strong>Adidas — 3-Stripes Track Jacket</strong><span>В НАЛИЧИИ! · 525 TMT · S–3XL</span></div><span class="review-chip" data-review-product="adidas-3-stripes-track-jacket">ОТЗЫВЫ</span></button>
-<a class="product-card" data-category="tees" href="https://t.me/ya1ex1?text=Здравствуйте!%20Интересует%20Burzum%20Long%20Sleeve%2C%20290%20TMT." target="_blank" rel="noopener"><img src="https://cdn11.bigcommerce.com/s-ca30d/images/stencil/1280x1280/products/33827/182934/ph8226ls__22167.1738123472.jpg?c=2" alt="Burzum Long Sleeve"><div class="product-card-info"><strong>Burzum — Long Sleeve</strong><span>290 TMT</span></div></a>
-<a class="product-card" data-category="tees" href="https://t.me/ya1ex1?text=Здравствуйте!%20Интересует%20Undercover%20T-Shirt%2C%20260%20TMT." target="_blank" rel="noopener"><img src="https://media-assets.grailed.com/prd/listing/temp/76c562914399405284a95d66696889e3?auto=format" alt="Undercover T-Shirt"><div class="product-card-info"><strong>Undercover — T-Shirt</strong><span>260 TMT</span></div></a>
-<a class="product-card" data-category="accessories" href="https://t.me/ya1ex1?text=Здравствуйте!%20Интересует%20Rei%20Ayanami%20Phone%20Case%2C%2090%20TMT." target="_blank" rel="noopener"><img src="https://d2gfz7wkiigkmv.cloudfront.net/pickin/2/1/2/fJQKq_KQQ9WJ5-RskBoSbQ" alt="Rei Ayanami Phone Case"><div class="product-card-info"><strong>Rei Ayanami — Phone Case</strong><span>90 TMT</span></div></a>
-<a class="product-card" data-category="accessories" href="https://t.me/ya1ex1?text=Здравствуйте!%20Интересуют%20Chrome%20Hearts%20Keycaps%2C%20260%20TMT." target="_blank" rel="noopener"><img src="https://down-th.img.susercontent.com/file/sg-11134201-825ag-mg22ftoq0zygb0" alt="Chrome Hearts Keycaps"><div class="product-card-info"><strong>Chrome Hearts — Keycaps</strong><span>260 TMT</span></div></a>
-<a class="product-card" data-category="shoes" href="https://t.me/ya1ex1?text=Здравствуйте!%20Интересуют%20Rick%20Owens%20Geobasket%2C%201150%20TMT." target="_blank" rel="noopener"><img src="https://img.mytheresa.com/512/512/66/jpeg/catalog/product/30/P00554238.jpg" alt="Rick Owens Geobasket"><div class="product-card-info"><strong>Rick Owens — Geobasket</strong><span>1150 TMT</span></div></a>
+
+
+
+
+
 
 </div><div class="catalog-more-wrap"><button class="catalog-more" id="catalogMore" type="button" hidden>ПОКАЗАТЬ ЕЩЁ</button></div></section>
 
