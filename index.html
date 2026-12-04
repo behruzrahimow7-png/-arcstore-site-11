@@ -146,9 +146,24 @@ body.locked{overflow:hidden}
 .secret-flash{animation:flash .18s steps(2,end) 2}
 @keyframes signal{to{transform:translateY(24px)}}
 @keyframes flash{50%{opacity:.45;transform:translateX(2px)}}
+
+/* Minimal archive boot screen */
+#arcLoader{position:fixed;inset:0;z-index:9999;background:#050505;display:grid;place-items:center;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#arcLoader.done{opacity:0;visibility:hidden;pointer-events:none}
+.boot-inner{width:min(250px,70vw);text-align:center}
+.boot-logo{font-family:Georgia,serif;font-size:34px;letter-spacing:.16em;color:#eee;margin-left:.16em;animation:bootReveal .8s ease both}
+.boot-caption{margin-top:18px;color:#777;font-size:8px;letter-spacing:.22em}
+.boot-track{height:1px;background:#292929;margin-top:22px;overflow:hidden}
+.boot-progress{height:100%;width:38%;background:#ddd;animation:bootScan 1.15s cubic-bezier(.6,0,.4,1) forwards}
+.boot-index{display:flex;justify-content:space-between;margin-top:9px;color:#555;font-size:8px;letter-spacing:.12em}
+@keyframes bootScan{from{transform:translateX(-110%)}to{transform:translateX(270%)}}
+@keyframes bootReveal{from{opacity:0;letter-spacing:.32em;filter:blur(5px)}to{opacity:1;letter-spacing:.16em;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.boot-logo,.boot-progress{animation:none}#arcLoader{transition:none}}
 </style>
 </head>
 <body>
+<div id="arcLoader" aria-label="Загрузка ARC STORE"><div class="boot-inner"><div class="boot-logo">ARC</div><div class="boot-caption">ПОДКЛЮЧЕНИЕ К АРХИВУ</div><div class="boot-track"><div class="boot-progress"></div></div><div class="boot-index"><span>ARC STORE</span><span>ЗАПУСК / 001</span></div></div></div>
+
 <header>
  <div class="header-left">
   <button class="menu-toggle" id="menuOpen" type="button" aria-label="Открыть меню"><span></span><span></span><span></span></button>
@@ -317,8 +332,9 @@ body.locked{overflow:hidden}
  function showSlide(i){slide=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle('active',n===slide));[...dots.children].forEach((d,n)=>d.classList.toggle('active',n===slide));$('editorialCounter').textContent=String(slide+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')}
  $('editorialPrev').addEventListener('click',()=>showSlide(slide-1));$('editorialNext').addEventListener('click',()=>showSlide(slide+1));
  let timer=setInterval(()=>showSlide(slide+1),4000);$('editorialSlider').addEventListener('touchstart',()=>clearInterval(timer),{passive:true});
- window.addEventListener('load',()=>{const loader=$('arcLoader');if(loader){loader.classList.add('done');setTimeout(()=>loader.remove(),900)}});
- setTimeout(()=>{const loader=$('arcLoader');if(loader&&!loader.classList.contains('done')){loader.classList.add('done');setTimeout(()=>loader.remove(),900)}},1800);
+ const finishBoot=()=>{const loader=$('arcLoader');if(loader&&!loader.classList.contains('done')){loader.classList.add('done');setTimeout(()=>loader.remove(),600)}};
+ window.addEventListener('load',()=>setTimeout(finishBoot,950),{once:true});
+ setTimeout(finishBoot,2200);
  render();setMode('login');refreshAccount();
 })();
 </script>
