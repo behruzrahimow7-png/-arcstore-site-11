@@ -474,36 +474,26 @@ document.getElementById('sendReview').addEventListener('click',async()=>{const m
 document.querySelectorAll('.review-chip').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openReviews(b.dataset.reviewProduct)}));
 
 </script>
-/* Rebind catalogue controls independently of the previous inline handler */
+
+
+
+
+
+
+<script>
 (function(){
- const panel=document.getElementById('catalogPanel');
- const shade=document.getElementById('catalogShade');
- const trigger=document.getElementById('catalogFloat');
- const close=document.getElementById('catalogClose');
- if(!panel||!shade||!trigger||!close) return;
- const show=()=>{panel.classList.add('open');shade.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.classList.add('catalog-open');};
- const hide=()=>{panel.classList.remove('open');shade.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.classList.remove('catalog-open');};
- trigger.addEventListener('click',show);
- close.addEventListener('click',hide);
- shade.addEventListener('click',hide);
- document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+ const byId=id=>document.getElementById(id);
+ const trigger=byId('catalogFloat'),panel=byId('catalogPanel'),shade=byId('catalogShade'),close=byId('catalogClose');
+ if(trigger&&panel&&shade&&close){
+   const show=e=>{e?.preventDefault();panel.classList.add('open');shade.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.classList.add('catalog-open')};
+   const hide=e=>{e?.preventDefault();panel.classList.remove('open');shade.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.classList.remove('catalog-open')};
+   trigger.addEventListener('click',show);close.addEventListener('click',hide);shade.addEventListener('click',hide);
+ }
+ const welcome=byId('welcomeSignup'),welcomeClose=byId('welcomeClose');
+ if(welcome&&welcomeClose)welcomeClose.addEventListener('click',()=>{welcome.style.display='none';try{localStorage.setItem('arcWelcomeDismissed','1')}catch(e){}});
+ const menuButton=document.querySelector('.menu-button');
+ const drawer=byId('drawer');
+ if(menuButton&&drawer)menuButton.addEventListener('click',()=>drawer.classList.toggle('open'));
 })();
-
-
-/* Robust delegated catalogue trigger, including iOS touch */
-(function(){
- const trigger=document.getElementById('catalogFloat');
- const panel=document.getElementById('catalogPanel');
- const shade=document.getElementById('catalogShade');
- const close=document.getElementById('catalogClose');
- if(!trigger||!panel||!shade||!close)return;
- function show(e){if(e){e.preventDefault();e.stopPropagation()}panel.classList.add('open');shade.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.classList.add('catalog-open');}
- function hide(e){if(e){e.preventDefault();e.stopPropagation()}panel.classList.remove('open');shade.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.classList.remove('catalog-open');}
- trigger.addEventListener('click',show,true);
- trigger.addEventListener('touchend',function(e){show(e)}, {capture:true,passive:false});
- close.addEventListener('click',hide,true);
- shade.addEventListener('click',hide,true);
- document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
-})();
-
+</script>
 </body></html>
