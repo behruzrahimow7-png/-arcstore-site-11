@@ -125,6 +125,14 @@ body.catalog-open{overflow:hidden}.catalog-panel-body .product-card[hidden]{disp
 
 /* Reviews disabled per store owner request */
 .review-chip,#reviewsOverlay{display:none!important}
+
+/* Catalogue emergency visibility and interaction fix */
+.catalog-float{z-index:120!important;display:flex!important;visibility:visible!important;pointer-events:auto!important}
+.catalog-panel-shade{z-index:130!important}
+.catalog-panel{z-index:131!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:none!important;overflow-y:auto!important;transform:translateY(105%)!important;visibility:hidden!important;display:block!important}
+.catalog-panel.open{transform:translateY(0)!important;visibility:visible!important}
+.catalog-panel-shade.open{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.catalog-panel-body{height:auto!important;min-height:calc(100dvh - 64px)!important;overflow:visible!important}
 </style>
 <style>
 /* Accounts and product reviews */
@@ -453,4 +461,20 @@ document.getElementById('toggleMoreReviews').addEventListener('click',()=>{const
 document.getElementById('sendReview').addEventListener('click',async()=>{const msg=document.getElementById('reviewMessage'),body=document.getElementById('reviewBody').value.trim();const {data:{user}}=await sb.auth.getUser();if(!user){msg.textContent='Сначала войди в аккаунт.';showOverlay(accountOverlay);return}if(!body){msg.textContent='Напиши текст отзыва.';return}msg.textContent='Отправляем...';const {error}=await sb.from('reviews').insert({product_id:activeReviewProduct,user_id:user.id,rating:activeRating,body});if(error){msg.textContent='Ошибка: '+error.message;return}msg.textContent='Отзыв опубликован.';document.getElementById('reviewBody').value='';await loadReviews()});
 document.querySelectorAll('.review-chip').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openReviews(b.dataset.reviewProduct)}));
 
-</script></body></html>
+</script>
+/* Rebind catalogue controls independently of the previous inline handler */
+(function(){
+ const panel=document.getElementById('catalogPanel');
+ const shade=document.getElementById('catalogShade');
+ const trigger=document.getElementById('catalogFloat');
+ const close=document.getElementById('catalogClose');
+ if(!panel||!shade||!trigger||!close) return;
+ const show=()=>{panel.classList.add('open');shade.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.classList.add('catalog-open');};
+ const hide=()=>{panel.classList.remove('open');shade.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.classList.remove('catalog-open');};
+ trigger.addEventListener('click',show);
+ close.addEventListener('click',hide);
+ shade.addEventListener('click',hide);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+})();
+
+</body></html>
