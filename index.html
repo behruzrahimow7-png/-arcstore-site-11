@@ -480,20 +480,4 @@ document.querySelectorAll('.review-chip').forEach(b=>b.addEventListener('click',
 
 
 
-<script>
-(function(){
- const byId=id=>document.getElementById(id);
- const trigger=byId('catalogFloat'),panel=byId('catalogPanel'),shade=byId('catalogShade'),close=byId('catalogClose');
- if(trigger&&panel&&shade&&close){
-   const show=e=>{e?.preventDefault();panel.classList.add('open');shade.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.classList.add('catalog-open')};
-   const hide=e=>{e?.preventDefault();panel.classList.remove('open');shade.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.classList.remove('catalog-open')};
-   trigger.addEventListener('click',show);close.addEventListener('click',hide);shade.addEventListener('click',hide);
- }
- const welcome=byId('welcomeSignup'),welcomeClose=byId('welcomeClose');
- if(welcome&&welcomeClose)welcomeClose.addEventListener('click',()=>{welcome.style.display='none';try{localStorage.setItem('arcWelcomeDismissed','1')}catch(e){}});
- const menuButton=document.querySelector('.menu-button');
- const drawer=byId('drawer');
- if(menuButton&&drawer)menuButton.addEventListener('click',()=>drawer.classList.toggle('open'));
-})();
-</script>
 </body></html>
