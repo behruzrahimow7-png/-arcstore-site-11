@@ -149,7 +149,7 @@ body.locked{overflow:hidden}
 @keyframes flash{50%{opacity:.45;transform:translateX(2px)}}
 
 /* ARC STORE editorial archive intro */
-#arcLoader{position:fixed;inset:0;z-index:9999;background:#080808;color:#eee;display:grid;place-items:center;overflow:hidden;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease}
+#arcLoader{position:fixed;inset:0;z-index:9999;background:#080808;color:#eee;display:grid;place-items:center;overflow:hidden;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}
 #arcLoader:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 48% 42%,#ffffff12 0,transparent 43%),radial-gradient(ellipse at 12% 90%,#ffffff0b 0,transparent 38%),linear-gradient(115deg,#0008,transparent 48%,#0009),repeating-linear-gradient(7deg,#fff0 0 7px,#ffffff06 8px,#fff0 10px);opacity:.9}
 #arcLoader:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#ffffffa0 .55px,transparent .9px),radial-gradient(#ffffff65 .45px,transparent .8px);background-size:37px 41px,61px 53px;background-position:3px 9px,22px 31px;opacity:.16}
 #arcLoader.done{opacity:0;visibility:hidden;pointer-events:none}
@@ -159,7 +159,7 @@ body.locked{overflow:hidden}
 .boot-caption{color:#d0d0cc;font-size:9px;letter-spacing:.32em;text-transform:uppercase}
 .boot-sub{margin-top:9px;color:#777;font-size:8px;letter-spacing:.19em;text-transform:uppercase}
 .boot-track{height:1px;background:#ffffff2a;margin-top:36px;overflow:hidden}
-.boot-progress{height:100%;width:100%;background:#e7e7e2;transform:scaleX(0);transform-origin:left;animation:archiveLoad 3.2s cubic-bezier(.2,.65,.25,1) forwards}
+.boot-progress{height:100%;width:100%;background:#e7e7e2;transform:scaleX(0);transform-origin:left;animation:archiveLoad 1s cubic-bezier(.2,.65,.25,1) forwards}
 .boot-index{display:flex;justify-content:space-between;margin-top:12px;color:#666;font-size:7px;letter-spacing:.18em;text-transform:uppercase}
 @keyframes archiveLoad{to{transform:scaleX(1)}}
 @keyframes archiveReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
@@ -337,9 +337,11 @@ body.locked{overflow:hidden}
  slider.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;touchStartX=e.clientX;touchStartY=e.clientY});
  slider.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;const dx=e.clientX-touchStartX,dy=e.clientY-touchStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){showSlide(slide+(dx<0?1:-1));clearInterval(timer);timer=setInterval(()=>showSlide(slide+1),4000)}});
 
- const finishBoot=()=>{const loader=$('arcLoader');if(loader&&!loader.classList.contains('done')){loader.classList.add('done');setTimeout(()=>loader.remove(),600)}};
- window.addEventListener('load',()=>setTimeout(finishBoot,1100),{once:true});
- setTimeout(finishBoot,2200);
+ const finishBoot=()=>{const loader=$('arcLoader');if(loader&&!loader.classList.contains('done')){loader.classList.add('done');setTimeout(()=>loader.remove(),400)}};
+ // Hide the intro quickly; page assets continue loading in the background.
+ if(document.readyState==='complete')setTimeout(finishBoot,650);
+ else window.addEventListener('DOMContentLoaded',()=>setTimeout(finishBoot,650),{once:true});
+ setTimeout(finishBoot,1400);
  render();setMode('login');refreshAccount();
 })();
 </script>
