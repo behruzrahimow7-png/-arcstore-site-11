@@ -168,6 +168,16 @@ body.locked{overflow:hidden}
 </head>
 <body>
 <div id="arcLoader" aria-label="ARC STORE"><div class="boot-inner"><div class="boot-topline"><span>ARC STORE</span><span>EST. 2026 / ASHGABAT</span></div><div class="boot-logo">ARC STORE</div><div class="boot-caption">ARCHIVE · VINTAGE · UNDERGROUND</div><div class="boot-sub">SELECTED PIECES / CURRENT COLLECTION</div><div class="boot-track"><div class="boot-progress"></div></div><div class="boot-index"><span>INDEPENDENT CLOTHING ARCHIVE</span><span>01 — 026</span></div></div></div>
+<script>
+(function(){
+  var loader=document.getElementById('arcLoader');
+  if(!loader)return;
+  window.setTimeout(function(){
+    loader.classList.add('done');
+    window.setTimeout(function(){if(loader.parentNode)loader.parentNode.removeChild(loader)},400);
+  },1500);
+})();
+</script>
 
 <header>
  <div class="header-left">
