@@ -71,7 +71,8 @@ const $=id=>document.getElementById(id),menu=$('menuLayer'),catalog=$('catalogLa
 function syncLock(){document.body.classList.toggle('locked',layers.some(x=>x.classList.contains('open')))}
 function open(layer){layer.classList.add('open');layer.setAttribute('aria-hidden','false');syncLock()}
 function close(layer){layer.classList.remove('open');layer.setAttribute('aria-hidden','true');syncLock()}
-function openCatalog(){close(menu);open(catalog);renderProducts()}\nconst secret=$('secretScreen');
+function openCatalog(){close(menu);open(catalog);renderProducts()}
+const secret=$('secretScreen');
 $('secretOpen').addEventListener('click',()=>{open(secret);$('secretInner').classList.add('secret-flash');setTimeout(()=>$('secretInner').classList.remove('secret-flash'),500)});
 $('secretClose').addEventListener('click',()=>close(secret));secret.addEventListener('click',e=>{if(e.target===secret)close(secret)});
 
