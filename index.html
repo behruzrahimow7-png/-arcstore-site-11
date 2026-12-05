@@ -182,7 +182,7 @@ catalog.addEventListener('click',e=>{if(e.target===catalog)close(catalog)});
 document.querySelectorAll('[data-open-catalog]').forEach(b=>b.addEventListener('click',openCatalog));
 document.querySelectorAll('[data-close-menu]').forEach(a=>a.addEventListener('click',()=>close(menu)));
 $('brandsToggle').addEventListener('click',()=>{$('brandLinks').hidden=!$('brandLinks').hidden});
-$('accountOpen').addEventListener('click',()=>open(account));$('[data-close-account]').addEventListener('click',()=>close(account));
+$('accountOpen').addEventListener('click',()=>open(account));document.querySelector('[data-close-account]').addEventListener('click',()=>close(account));
 account.addEventListener('click',e=>{if(e.target===account)close(account)});
 $('productClose').addEventListener('click',()=>close(productModal));productModal.addEventListener('click',e=>{if(e.target===productModal)close(productModal)});
 $('secretOpen').addEventListener('click',()=>open(secret));$('secretClose').addEventListener('click',()=>close(secret));secret.addEventListener('click',e=>{if(e.target===secret)close(secret)});
