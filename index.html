@@ -198,7 +198,7 @@ body.locked{overflow:hidden}
   <div class="editorial-slider" id="editorialSlider">
    <div class="editorial-slide active"><img fetchpriority="high" decoding="async" src="https://image-cdn.hypb.st/https%3A/hypebeast.com/image/2023/10/maison-margiela-spring-summer-2024-paris-fashion-week-womenswear-runway-14.png?cbr=1&fit=max&format=png&q=75&w=800" alt="Maison Margiela exhibition archive"></div>
    <div class="editorial-slide"><img loading="lazy" decoding="async" src="https://pauseonline.s3.eu-west-2.amazonaws.com/wp-content/uploads/2023/03/Enfants-Deprimes-F23-018.jpg" alt="Enfants Riches Déprimés gallery pop-up"></div>
-   <div class="editorial-slide"><img loading="lazy" decoding="async" src="https://www.thefashionisto.com/wp-content/uploads/2020/08/Chrome-Hearts-Fall-2020-Campaign-001.jpg" alt="Chrome Hearts archive exhibition"></div>
+   <div class="editorial-slide"><img src="https://www.thefashionisto.com/wp-content/uploads/2020/08/Chrome-Hearts-Fall-2020-Campaign-001.jpg" alt="Chrome Hearts archive exhibition"></div>
   </div>
   <div class="editorial-controls"><div class="editorial-arrows"><button class="editorial-arrow" id="editorialPrev" type="button">‹</button><button class="editorial-arrow" id="editorialNext" type="button">›</button></div><div class="editorial-dots" id="editorialDots"></div></div>
  </section>
@@ -293,7 +293,7 @@ body.locked{overflow:hidden}
  </div>
 </div>
 
-<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
  'use strict';
@@ -336,8 +336,7 @@ body.locked{overflow:hidden}
  async function refreshAccount(){if(!sb)return;try{const {data:{user}}=await sb.auth.getUser();$('accountLoggedOut').hidden=!!user;$('accountLoggedIn').hidden=!user;if(user){let username='Аккаунт';try{const {data}=await sb.from('profiles').select('username').eq('id',user.id).maybeSingle();username=data?.username||username}catch(e){}$('accountWelcome').textContent=username;$('accountEmail').textContent=user.email||''}}catch(e){$('authMessage').textContent='Не удалось проверить аккаунт. Проверь подключение.'}}
  $('authForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb){$('authMessage').textContent='Сервис аккаунтов сейчас недоступен. Каталог и остальные кнопки работают независимо.';return}const email=$('authEmail').value.trim(),password=$('authPassword').value,msg=$('authMessage');msg.textContent='Подожди...';try{let result;if(authMode==='signup'){const username=$('authUsername').value.trim().replace(/^@/,'');if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(username)){msg.textContent='Ник: 3–24 символа, латиница, цифры, точка, _ или -.';return}result=await sb.auth.signUp({email,password,options:{data:{username}}})}else result=await sb.auth.signInWithPassword({email,password});if(result.error){msg.textContent=result.error.message;return}if(authMode==='signup'&&!result.data.session){msg.textContent='Аккаунт создан. Проверь почту и подтверди email.';return}msg.textContent='Готово.';await refreshAccount()}catch(err){msg.textContent='Ошибка подключения. Попробуй позже.'}});
  $('logoutButton').addEventListener('click',async()=>{if(sb){await sb.auth.signOut();await refreshAccount()}});
- if(!sb){const authScript=document.querySelector('script[src*="supabase-js"]');const initAuth=()=>{try{if(window.supabase?.createClient&&!sb){sb=window.supabase.createClient('https://pgoramcdoazjxkwnlhxw.supabase.co','sb_publishable_4RtB9HEEOHCSZ3TlKyPQXg_-qvhKReW');sb.auth.onAuthStateChange(()=>{refreshAccount()});refreshAccount()}}catch(err){console.warn('Supabase init:',err)}};if(window.supabase)initAuth();else if(authScript)authScript.addEventListener('load',initAuth,{once:true})}
-  if(sb){sb.auth.onAuthStateChange(()=>{refreshAccount()});}
+ if(sb){sb.auth.onAuthStateChange(()=>{refreshAccount()});}
  let slide=0;const slides=[...document.querySelectorAll('.editorial-slide')],dots=$('editorialDots');
  slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='editorial-dot'+(i===0?' active':'');b.setAttribute('aria-label','Фото '+(i+1));b.addEventListener('click',()=>showSlide(i));dots.appendChild(b)});
  function showSlide(i){const next=(i+slides.length)%slides.length;if(next===slide)return;const direction=next>slide?1:-1,old=slides[slide],incoming=slides[next];slides.forEach(s=>s.classList.remove('from-left','from-right','exit-left','exit-right'));incoming.classList.add(direction>0?'from-right':'from-left');incoming.offsetWidth;old.classList.remove('active');old.classList.add(direction>0?'exit-left':'exit-right');incoming.classList.remove('from-left','from-right');incoming.classList.add('active');slide=next;[...dots.children].forEach((d,n)=>d.classList.toggle('active',n===slide));$('editorialCounter').textContent=String(slide+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');setTimeout(()=>old.classList.remove('exit-left','exit-right'),600)}
