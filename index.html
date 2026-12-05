@@ -86,9 +86,6 @@ footer{padding:28px 8vw;color:#777;font-size:10px;letter-spacing:.14em;display:f
 .catalog-header{height:62px;flex:0 0 62px;padding:0 6vw;border-bottom:1px solid #333;display:flex;align-items:center;justify-content:space-between}
 .catalog-content{overflow:auto;padding:25px 6vw 100px}
 .catalog-content h2{font-size:clamp(34px,7vw,58px);margin:8px 0 22px;letter-spacing:-.06em}
-.search-wrap{max-width:700px;position:relative;margin-bottom:18px}
-.search-wrap input{width:100%;height:50px;background:#101010;border:1px solid #444;color:#eee;padding:0 15px;font-size:13px;outline:none}
-.search-wrap input:focus{border-color:#aaa}
 .categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
 .categories button{padding:11px 13px;background:#101010;border:1px solid #393939;color:#aaa;font-size:9px;letter-spacing:.08em;cursor:pointer}
 .categories button.active{background:#e9e7e2;color:#111;border-color:#e9e7e2}
@@ -245,8 +242,7 @@ body.locked{overflow:hidden}
 <div class="overlay catalog-overlay" id="catalogOverlay" aria-hidden="true">
  <div class="catalog-header"><span class="eyebrow">ARC STORE / CATALOGUE</span><button class="close-button" id="catalogClose" type="button" aria-label="Закрыть каталог">×</button></div>
  <div class="catalog-content">
-  <div class="eyebrow">01 / FIND YOUR ITEM</div><h2>Каталог</h2>
-  <div class="search-wrap"><input id="catalogSearch" type="search" placeholder="Поиск: Rick Owens, кроссовки, олимпийка..." autocomplete="off" aria-label="Поиск товаров"></div>
+  <div class="eyebrow">01 / SELECTED ITEMS</div><h2>Каталог</h2>
   <div class="categories" id="catalogCategories">
    <button class="active" type="button" data-filter="all">ВСЁ</button><button type="button" data-filter="shoes">ОБУВЬ</button><button type="button" data-filter="tees">ФУТБОЛКИ / ЛОНГСЛИВЫ</button><button type="button" data-filter="hoodies">ХУДИ</button><button type="button" data-filter="accessories">АКСЕССУАРЫ</button><button type="button" data-filter="tracktops">ОЛИМПИЙКИ</button>
   </div>
@@ -255,7 +251,7 @@ body.locked{overflow:hidden}
    <button class="product-card" type="button" data-product="rick" data-category="shoes"><img src="https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922" alt="Rick Owens Jumbo Laced Sneakers"><span class="product-card-info"><strong>Rick Owens — Jumbo Laced Sneakers</strong><span>В НАЛИЧИИ! · 1300 TMT · 36–48</span></span></button>
    <button class="product-card" type="button" data-product="adidas" data-category="tracktops"><img src="https://assets.adidas.com/images/h_2000%2Cf_auto%2Cq_auto%2Cfl_lossy%2Cc_fill%2Cg_auto/8d7b43159e2643c08d3fad250061730c_9366/Essentials_Warm-Up_3-Stripes_Track_Jacket_Black_H46099_01_laydown.jpg" alt="Adidas 3-Stripes Track Jacket"><span class="product-card-info"><strong>Adidas — 3-Stripes Track Jacket</strong><span>В НАЛИЧИИ! · 525 TMT · S–3XL</span></span></button>
   </div>
-  <p class="no-results" id="catalogNoResults" hidden>Ничего не найдено. Попробуй другое название или категорию.</p>
+  <p class="no-results" id="catalogNoResults" hidden>В этой категории пока нет товаров.</p>
  </div>
 </div>
 
@@ -295,7 +291,6 @@ body.locked{overflow:hidden}
  const menu=$('menuOverlay'),catalog=$('catalogOverlay'),account=$('accountOverlay'),product=$('productOverlay');
  function open(el){if(!el)return;el.classList.add('open');el.setAttribute('aria-hidden','false');document.body.classList.add('locked')}
  function close(el){if(!el)return;el.classList.remove('open');el.setAttribute('aria-hidden','true');if(!document.querySelector('.overlay.open,.modal-overlay.open'))document.body.classList.remove('locked')}
- function openCatalog(){close(menu);open(catalog);setTimeout(()=>{$('catalogSearch').focus({preventScroll:true})},80)}
  const secret=$('secretScreen');
  $('secretOpen').addEventListener('click',()=>{open(secret);$('secretInner').classList.add('secret-flash');setTimeout(()=>$('secretInner').classList.remove('secret-flash'),500)});
  $('secretClose').addEventListener('click',()=>close(secret));
@@ -317,9 +312,6 @@ body.locked{overflow:hidden}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){[menu,catalog,account,product].forEach(close)}});
  const filters=[...document.querySelectorAll('#catalogCategories button')],cards=[...document.querySelectorAll('#catalogProducts .product-card')];
  let activeFilter='all';
- function norm(s){return String(s||'').toLowerCase().replace(/ё/g,'е').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zа-я0-9]+/g,' ').trim()}
- function render(){const q=norm($('catalogSearch').value);let n=0;cards.forEach(card=>{const txt=norm(card.innerText+' '+card.dataset.category);const tokens=q.split(/\s+/).filter(Boolean);const match=(!q||tokens.every(t=>txt.includes(t))||(q.includes('рик')&&txt.includes('rick'))||(q.includes('крос')&&txt.includes('rick'))||(q.includes('олимп')&&txt.includes('track')));const category=activeFilter==='all'||card.dataset.category===activeFilter;card.hidden=!(match&&category);if(!card.hidden)n++});$('catalogResultCount').textContent=n+' '+(n===1?'ТОВАР':'ТОВАРОВ');$('catalogNoResults').hidden=n!==0}
- $('catalogSearch').addEventListener('input',render);
  filters.forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===btn));render()}));
  const products={
   rick:{brand:'RICK OWENS',name:'Jumbo Laced Sneakers',price:'━━ price: 1300 TMT ━━',image:'https://hrd-live.cdn.scayle.cloud/images/466329990a2e8d580fa5b1df593dc990.jpg?bg=ffffff&brightness=1&height=1230&quality=75&width=922',sizes:Array.from({length:13},(_,i)=>String(i+36)),id:'rick-owens-jumbo-laced'},
