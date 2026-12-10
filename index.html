@@ -62,6 +62,33 @@ footer{padding:25px 8vw;display:flex;justify-content:space-between;gap:15px;flex
 
 
 
+
+/* ARC STORE / custom pointer + restrained hover motion */
+@media (hover:hover) and (pointer:fine){
+  html.cursor-ready,html.cursor-ready body,html.cursor-ready a,html.cursor-ready button{cursor:none!important}
+  html.cursor-ready input,html.cursor-ready textarea{cursor:text!important}
+  .arc-cursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transform:translate(-50%,-50%);transition:opacity .2s, width .22s,height .22s,background .22s,border-color .22s;will-change:left,top}
+  .arc-cursor-ring{width:30px;height:30px;border:1px solid #e9e7e2;border-radius:50%;mix-blend-mode:difference}
+  .arc-cursor-dot{width:4px;height:4px;background:#e9e7e2;border-radius:50%;mix-blend-mode:difference}
+  html.cursor-ready .arc-cursor{opacity:1}
+  html.cursor-ready .arc-cursor-ring.is-hover{width:52px;height:52px;background:#e9e7e2;border-color:#e9e7e2}
+  .product{overflow:hidden;transition:border-color .25s,background .25s,transform .25s}
+  .product img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .35s}
+  .product-wrap:hover .product{border-color:#777;background:#101010}
+  .product-wrap:hover .product img{transform:scale(1.045);filter:contrast(1.04)}
+  .productcopy b{transition:color .2s}
+  .product-wrap:hover .productcopy b{color:#fff}
+  .fav-toggle{transition:background .2s,border-color .2s,transform .2s}
+  .fav-toggle:hover{background:#eee;color:#111;border-color:#eee;transform:rotate(-8deg)}
+  .filters button,.shelfnav button,.outline,.gallerybuttons button,.share-product,.order,.cta{transition:background .2s,color .2s,border-color .2s,transform .2s}
+  .filters button:hover,.shelfnav button:hover,.outline:hover,.gallerybuttons button:hover,.share-product:hover{border-color:#eee;color:#fff;transform:translateY(-2px)}
+  .order:hover,.cta:hover{background:#cfcfcf;transform:translateY(-2px)}
+  .contact a{transition:opacity .2s,transform .2s}
+  .contact a:hover{opacity:.72;transform:translateX(3px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .product,.product img,.fav-toggle,.filters button,.shelfnav button,.outline,.gallerybuttons button,.share-product,.order,.cta,.contact a{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -141,6 +168,27 @@ const slides=[...$('galleryFrame').querySelectorAll('img')];let slide=0,timer;fu
 function resetTimer(){clearInterval(timer);timer=setInterval(()=>showSlide(slide+1),4000)}$('galleryPrev').addEventListener('click',()=>{showSlide(slide-1);resetTimer()});$('galleryNext').addEventListener('click',()=>{showSlide(slide+1);resetTimer()});
 let startX=0,startY=0;const slider=$('galleryFrame');slider.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});slider.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2){showSlide(slide+(dx<0?1:-1));resetTimer()}},{passive:true});
 
+
+
+/* Custom cursor is enabled only for mouse/trackpad devices. */
+(function initArcCursor(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const ring=document.createElement('div');ring.className='arc-cursor arc-cursor-ring';ring.setAttribute('aria-hidden','true');
+  const dot=document.createElement('div');dot.className='arc-cursor arc-cursor-dot';dot.setAttribute('aria-hidden','true');
+  document.body.append(ring,dot);document.documentElement.classList.add('cursor-ready');
+  let visible=false;
+  document.addEventListener('pointermove',e=>{
+    ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';
+    dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';
+    if(!visible){ring.style.opacity='1';dot.style.opacity='1';visible=true}
+  },{passive:true});
+  document.addEventListener('pointerover',e=>{
+    const target=e.target.closest('a,button,[role="button"],.product,.galleryframe');
+    ring.classList.toggle('is-hover',!!target);
+  });
+  document.addEventListener('pointerleave',()=>{ring.style.opacity='0';dot.style.opacity='0';visible=false});
+  document.addEventListener('pointerenter',()=>{if(visible){ring.style.opacity='1';dot.style.opacity='1'}});
+})();
 
 resetTimer();renderProducts();
 const sharedProductId=new URLSearchParams(window.location.search).get('product');
