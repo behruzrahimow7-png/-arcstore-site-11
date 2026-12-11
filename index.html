@@ -116,12 +116,6 @@ footer{padding:25px 8vw;display:flex;justify-content:space-between;gap:15px;flex
   .product,.product img,.fav-toggle,.filters button,.shelfnav button,.outline,.gallerybuttons button,.share-product,.order,.cta,.contact a{transition:none!important}
 }
 
-/* Scroll reveal for product cards */
-@media (prefers-reduced-motion:no-preference){
-  .product-wrap.scroll-reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
-  .product-wrap.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
-}
-
 /* ARC STORE / micro-interactions */
 @keyframes arc-backdrop-in{from{opacity:0}to{opacity:1}}
 @keyframes arc-drawer-in{from{opacity:.65;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
@@ -230,32 +224,10 @@ async function syncFavoritesToAccount(){if(!client)return;try{const {data}=await
 async function syncFavoritesFromAccount(user){if(!user||!client)return;try{const remote=user.user_metadata?.favorites;if(Array.isArray(remote)){favoriteIds=remote.filter(id=>products.some(p=>p.id===id));try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(favoriteIds))}catch(e){}renderProducts()}else if(favoriteIds.length){await syncFavoritesToAccount()}}catch(e){console.error('Favorites sync failed',e)}}
 function toggleFavorite(id){let fav=readStore(FAVORITES_KEY);fav=fav.includes(id)?fav.filter(x=>x!==id):[id,...fav];writeStore(FAVORITES_KEY,fav);renderProducts();if(client)syncFavoritesToAccount()}
 
-/* Reveal product cards as they enter the viewport */
-let productRevealObserver=null;
-function observeProductCards(){
-  const cards=[...$('productGrid').querySelectorAll('.product-wrap')];
-  if(!('IntersectionObserver' in window)){cards.forEach(card=>card.classList.add('is-visible'));return}
-  if(!productRevealObserver){
-    productRevealObserver=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){
-          entry.target.classList.add('is-visible');
-          productRevealObserver.unobserve(entry.target);
-        }
-      });
-    },{threshold:.08,rootMargin:'0px 0px -25px 0px'});
-  }
-  cards.forEach((card,index)=>{
-    card.classList.add('scroll-reveal');
-    card.style.transitionDelay=Math.min(index%4,3)*75+'ms';
-    productRevealObserver.observe(card);
-  });
-}
-
 function renderProducts(){const grid=$('productGrid');grid.replaceChildren();let list=products;if(shelf==='favorites'){const ids=readStore(FAVORITES_KEY);list=ids.map(id=>products.find(p=>p.id===id)).filter(Boolean)}else if(shelf==='recent'){const ids=readStore(RECENT_KEY);list=ids.map(id=>products.find(p=>p.id===id)).filter(Boolean)}else if(brandFilter)list=products.filter(p=>brandFilter==='ERD'?(p.brand==='ERD'||p.brand==='ENFANTS RICHES DÉPRIMÉS'):p.brand.includes(brandFilter));else list=filter?products.filter(p=>p.category===filter):[];
 if(sortOrder==='asc')list=[...list].sort((a,b)=>a.price-b.price);else if(sortOrder==='desc')list=[...list].sort((a,b)=>b.price-a.price);
 list.forEach(p=>{const wrap=document.createElement('div');wrap.className='product-wrap';const card=document.createElement('button');card.type='button';card.className='product';const isNew=p.addedAt&&Date.now()-new Date(p.addedAt).getTime()<3*24*60*60*1000&&Date.now()>=new Date(p.addedAt).getTime();if(isNew){const badge=document.createElement('span');badge.className='new-badge';badge.textContent='NEW';wrap.append(badge)}const img=document.createElement('img');img.loading='lazy';img.src=p.colors?.[0]?.image||p.image;img.alt=p.brand+' '+p.name;const copy=document.createElement('span');copy.className='productcopy';const name=document.createElement('b');name.textContent=p.brand+' — '+p.name;const price=document.createElement('span');price.textContent=p.price+' TMT\n'+Math.round(p.price*3.9)+' RUB';price.style.whiteSpace='pre-line';copy.append(name,price);card.append(img,copy);card.addEventListener('click',()=>showProduct(p));const fav=document.createElement('button');fav.type='button';fav.className='fav-toggle'+(readStore(FAVORITES_KEY).includes(p.id)?' active':'');fav.textContent=readStore(FAVORITES_KEY).includes(p.id)?'♥':'♡';fav.setAttribute('aria-label','Добавить в избранное');fav.addEventListener('click',e=>{e.stopPropagation();toggleFavorite(p.id)});wrap.append(card,fav);grid.append(wrap)});
-observeProductCards();
+
 const label=shelf==='favorites'?'ИЗБРАННОЕ':shelf==='recent'?'НЕДАВНО ПРОСМОТРЕННЫЕ':brandFilter?brandFilter:filter?({shoes:'ОБУВЬ',jeans:'ДЖИНСЫ',tees:'ФУТБОЛКИ',longsleeves:'ЛОНГСЛИВЫ',hoodies:'ХУДИ/ЗИПХУДИ',sweaters:'СВИТЕРА',accessories:'АКСЕССУАРЫ',belts:'РЕМНИ',tracktops:'ОЛИМПИЙКИ'}[filter]||'КАТЕГОРИЯ'):'ВЫБЕРИ КАТЕГОРИЮ';
 $('resultCount').textContent=label+' / '+list.length;$('emptyState').textContent=list.length?'':shelf==='favorites'?'В избранном пока пусто. Нажимай ♡ на карточках товаров.':shelf==='recent'?'Здесь появятся товары, которые ты открывал.':filter?'В этой категории пока нет товаров.':'Выбери категорию выше, чтобы посмотреть товары.';$('emptyState').hidden=list.length!==0}
 $('shelfNav').addEventListener('click',e=>{const b=e.target.closest('[data-shelf]');if(!b)return;shelf=shelf===b.dataset.shelf?null:b.dataset.shelf;if(shelf)filter=null;$('shelfNav').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.shelf===shelf));$('filters').querySelectorAll('button').forEach(x=>x.classList.remove('active'));renderProducts()});
