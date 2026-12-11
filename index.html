@@ -114,6 +114,43 @@ footer{padding:25px 8vw;display:flex;justify-content:space-between;gap:15px;flex
   .product-wrap.scroll-reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
   .product-wrap.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
 }
+
+/* ARC STORE / micro-interactions */
+@keyframes arc-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes arc-drawer-in{from{opacity:.65;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+@keyframes arc-panel-in{from{opacity:0;transform:translateY(12px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes arc-heart-pop{0%{transform:scale(.72)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes arc-tap{0%{transform:scale(1)}45%{transform:scale(.96)}100%{transform:scale(1)}}
+.layer.open,.dialoglayer.open,.secret-screen.open,.fullscreen-gallery.open{animation:arc-backdrop-in .22s ease both}
+.layer.open .drawer{animation:arc-drawer-in .28s cubic-bezier(.2,.7,.2,1) both}
+#catalogLayer.open .cataloghead,#catalogLayer.open .catalogbody{animation:arc-panel-in .32s cubic-bezier(.2,.7,.2,1) both}
+.dialoglayer.open .dialog{animation:arc-panel-in .28s cubic-bezier(.2,.7,.2,1) both}
+.secret-screen.open .secret-inner{animation:arc-panel-in .38s cubic-bezier(.2,.7,.2,1) both}
+.fav-toggle.active{animation:arc-heart-pop .28s ease both}
+button:active{transform:scale(.97)}
+.burger i{transition:transform .22s ease,opacity .22s ease}
+.burger:hover i:first-child{transform:translateX(3px)}
+.burger:hover i:last-child{transform:translateX(-3px)}
+.galleryframe img{transition:opacity .45s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.galleryframe img.active{transform:scale(1.012)}
+.detailthumbs button{transition:border-color .2s,transform .2s}
+.detailthumbs button:hover{transform:translateY(-2px)}
+.sizes button{transition:background .18s,color .18s,border-color .18s,transform .18s}
+.sizes button:hover{border-color:#eee;transform:translateY(-1px)}
+.floatcat{transition:transform .22s ease,background .22s,color .22s,box-shadow .22s}
+.floatcat:hover{transform:translateY(-3px);background:#fff;box-shadow:0 8px 30px #000b}
+.editorial-bottom button{transition:background .22s,color .22s,border-color .22s,transform .22s}
+.editorial-bottom button:hover{background:#eee;color:#080808;border-color:#eee;transform:translateY(-2px)}
+.tile{transition:background .25s ease}
+.tile:hover{background:#101010}
+@media(prefers-reduced-motion:reduce){
+ .layer.open,.dialoglayer.open,.secret-screen.open,.fullscreen-gallery.open,
+ .layer.open .drawer,#catalogLayer.open .cataloghead,#catalogLayer.open .catalogbody,
+ .dialoglayer.open .dialog,.secret-screen.open .secret-inner,.fav-toggle.active{animation:none!important}
+ button:active{transform:none}
+ .burger i,.detailthumbs button,.sizes button,.floatcat,.editorial-bottom button,.tile{transition:none!important}
+ .galleryframe img{transition:none!important}
+}
 </style>
 </head>
 <body>
